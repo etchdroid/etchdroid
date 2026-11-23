@@ -135,4 +135,7 @@
     <string name="etchdroid_uses_telemetry" comment="Displayed in the main app screen on first launch in a toast/snackbar. It should be short and concise.">EtchDroid envía telemetría.</string>
     <string name="send_anonymous_data" comment="Displayed in the main app menu; controls whether the app sends anonymous telemetry info.">Enviar datos anónimos</string>
     <string name="learn_more" comment="Displayed in the main app screen on first launch as a snackbar action button. It should be short and concise.">Más información</string>
+    <string name="no_file_picker" comment="Toast shown when the device has no app to pick a file">No se encontró ninguna aplicación para seleccionar archivos en este dispositivo. Instale un administrador de archivos e inténtelo de nuevo.</string>
+    <string name="usb_permission_request_failed" comment="Displayed in a toast when Android refuses to show the USB permission prompt">Android rechazó la solicitud de acceso USB. Si EtchDroid se está ejecutando en un perfil de trabajo, un segundo espacio o como una aplicación dual, intente ejecutarlo desde el perfil principal.</string>
+    <string name="no_medium_in_usb_drive" comment="Error message">No se ha detectado ningún medio de almacenamiento en la unidad USB. Si se trata de un lector de tarjetas, asegúrese de que haya una tarjeta de memoria insertada.</string>
 </resources>
