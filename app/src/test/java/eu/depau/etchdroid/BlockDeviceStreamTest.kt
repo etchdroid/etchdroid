@@ -437,6 +437,60 @@ class BlockDeviceOutputStreamTest {
     }
 
 
+    @Test
+    fun testSeekWritesAtRequestedPosition() = runBlocking {
+        val blockSize = 512
+        val sentinel = 0xEE.toByte()
+
+        fun newStream(dev: MemoryBufferBlockDeviceDriver) = BlockDeviceOutputStream(
+            dev, coroutineScope = coroutineScope, bufferBlocks = 8, queueSize = 4
+        )
+
+        // Resume-like seek from the start to an unaligned offset
+        MemoryBufferBlockDeviceDriver(64L * blockSize, blockSize).let { dev ->
+            val stream = newStream(dev)
+            stream.seekAsync(1000)
+            stream.writeAsync(byteArrayOf(sentinel))
+            stream.closeAsync()
+            assertEquals(sentinel, dev.backingBuffer[1000])
+        }
+
+        // Seek forward from the middle of a block: the offset is relative to the current position
+        MemoryBufferBlockDeviceDriver(64L * blockSize, blockSize).let { dev ->
+            val stream = newStream(dev)
+            stream.writeAsync(ByteArray(100) { 1 })
+            assertEquals(512L, stream.seekAsync(512))
+            stream.writeAsync(byteArrayOf(sentinel))
+            stream.closeAsync()
+            assertEquals(1.toByte(), dev.backingBuffer[99])
+            assertEquals(sentinel, dev.backingBuffer[612])
+        }
+
+        MemoryBufferBlockDeviceDriver(64L * blockSize, blockSize).let { dev ->
+            val stream = newStream(dev)
+            stream.writeAsync(ByteArray(100) { 1 })
+            assertEquals(700L, stream.seekAsync(700))
+            stream.writeAsync(byteArrayOf(sentinel))
+            stream.closeAsync()
+            assertEquals(sentinel, dev.backingBuffer[800])
+        }
+
+        // Seek backwards over data that is still buffered: it must land at the right position and
+        // the data written after the new position must not be lost
+        MemoryBufferBlockDeviceDriver(64L * blockSize, blockSize).let { dev ->
+            val stream = newStream(dev)
+            stream.writeAsync(ByteArray(3 * blockSize) { 1 })
+            assertEquals(-1024L, stream.seekAsync(-1024))
+            stream.writeAsync(byteArrayOf(sentinel))
+            stream.closeAsync()
+            assertEquals(1.toByte(), dev.backingBuffer[511])
+            assertEquals(sentinel, dev.backingBuffer[512])
+            assertEquals(1.toByte(), dev.backingBuffer[513])
+            assertEquals(1.toByte(), dev.backingBuffer[3 * blockSize - 1])
+            assertEquals(0.toByte(), dev.backingBuffer[3 * blockSize])
+        }
+    }
+
     private fun runWriteTest(testDevSize: Long, testBlockSize: Int, testBufferBlocks: Long) =
         runBlocking {
             val testDev = MemoryBufferBlockDeviceDriver(testDevSize, testBlockSize).apply {
