@@ -309,23 +309,18 @@ class BlockDeviceOutputStream(
         val newByteOffset = mCurrentOffset + actualSkipDistance
         val newBlockOffset = newByteOffset / blockDev.blockSize
 
-        // Check if the new offset is within the written range of the current buffer
-        if (newBlockOffset in mCurrentBlockOffset until mCurrentBlockOffset + mByteBuffer.position() / blockDev.blockSize) {
-            val bufferByteOffset = (newBlockOffset - mCurrentBlockOffset) * blockDev.blockSize + newByteOffset
-            mByteBuffer.position(bufferByteOffset.toInt())
-            return actualSkipDistance
-        }
-
-        // Flush all the unwritten changes to disk
+        // Flush all the unwritten changes to disk. Seeking inside the pending buffer is not
+        // supported: moving the position back would truncate the data already buffered after it.
         flushAsync()
 
         // Jump to the closest block
         mCurrentBlockOffset = newBlockOffset
         mByteBuffer.clear()
 
-        if (offset % blockDev.blockSize != 0L) {
-            // Read the part between the start of the new block and the sought position
-            val blockByteOffset = offset % blockDev.blockSize
+        if (newByteOffset % blockDev.blockSize != 0L) {
+            // Read the part between the start of the new block and the sought position. This must
+            // be derived from the absolute position, not from the relative offset.
+            val blockByteOffset = newByteOffset % blockDev.blockSize
             mByteBuffer.apply {
                 position(0)
                 limit(blockDev.blockSize)
