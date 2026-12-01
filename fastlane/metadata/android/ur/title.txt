@@ -1,1 +1,1 @@
-EtchDroid — ISO کو USB میں لکھنے والا
+EtchDroid: ISO سے USB رائٹر
