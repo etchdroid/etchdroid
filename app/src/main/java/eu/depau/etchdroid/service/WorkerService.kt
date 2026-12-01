@@ -61,6 +61,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
@@ -304,7 +305,27 @@ class WorkerService : LifecycleService() {
             // interface claim from each other, killing each other's in-flight transfers.
             // Also guards mJobId/mSourceUri/mDestDevice from being overwritten mid-job.
             if (!mJobActive.compareAndSet(false, true)) {
-                Telemetry.captureMessage("Ignoring START_JOB: a job is already running")
+                val jobId = intent.getIntExtra("jobId", -1)
+                Telemetry.warning("Ignoring START_JOB for job $jobId: job $mJobId still running", "worker")
+                // The same job means a duplicate request (e.g. a repeated permission grant):
+                // it's already running. A different one means the UI gave up on the running
+                // job, which is stuck on the drive (seen: a hung init, then "start over").
+                // Report the drive as not responding instead of letting the new screen time
+                // out too: replugging it, which that error asks for, is what unsticks the job.
+                val sourceUri = intent.data
+                val destDevice = intent.safeParcelableExtra<UsbMassStorageDeviceDescriptor>("destDevice")
+                if (jobId != mJobId && sourceUri != null && destDevice != null) {
+                    lifecycleScope.launch {
+                        // The new progress screen starts after this service call; give it
+                        // time to register its receiver.
+                        // ponytail: fixed delay, query the job state from the screen if it races
+                        delay(2_000)
+                        getErrorIntent(
+                            sourceUri, destDevice, jobId, 0, 0,
+                            exception = UsbCommunicationTimeoutException()
+                        ).broadcastLocally(this@WorkerService)
+                    }
+                }
                 return START_NOT_STICKY
             }
 
