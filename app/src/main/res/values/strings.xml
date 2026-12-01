@@ -137,4 +137,34 @@
     <string name="etchdroid_uses_telemetry" comment="Displayed in the main app screen on first launch in a toast/snackbar. It should be short and concise.">EtchDroid sends telemetry info.</string>
     <string name="learn_more" comment="Displayed in the main app screen on first launch as a snackbar action button. It should be short and concise.">Learn more</string>
     <string name="send_anonymous_data" comment="Displayed in the main app menu; controls whether the app sends anonymous telemetry info.">Send anonymous data</string>
+    <string name="send_feedback" comment="Title of the feedback form, and the menu item and buttons that open it">Send feedback</string>
+    <string name="feedback_turn_on_telemetry" comment="Shown under the greyed-out &quot;Send feedback&quot; menu item when telemetry is off">Turn on telemetry to use</string>
+    <string name="feedback_intro" comment="Feedback form, under the title, when opened from the menu">Tell us what went wrong or what could be better.</string>
+    <string name="feedback_intro_error" comment="Feedback form, under the title, when opened from an error">Tell us what you were doing. The error and the steps that led to it are attached.</string>
+    <string name="feedback_error_attached" comment="Feedback form: small chip telling the user the error is sent along">Error details attached</string>
+    <string name="feedback_message_label" comment="Feedback form: label of the message field">What happened?</string>
+    <string name="feedback_email_label" comment="Feedback form: label of the email field">Email (optional)</string>
+    <string name="feedback_email_supporting" comment="Feedback form: hint under the email field">Only if you\'d like a reply</string>
+    <string name="feedback_attach" comment="Feedback form: heading of the list of optional attachments">Attach</string>
+    <string name="feedback_screenshot" comment="Feedback form: attachment switch title">Screenshot</string>
+    <string name="feedback_screenshot_description" comment="Feedback form: under the screenshot switch">Of the screen you were on</string>
+    <string name="feedback_logs" comment="Feedback form: attachment switch title; the app's technical log">App logs</string>
+    <string name="feedback_logs_description" comment="Feedback form: under the app logs switch. %1$s is a size, like &quot;214 KB&quot;">Last 30 minutes · %1$s</string>
+    <string name="feedback_whats_sent" comment="Feedback form: button that shows everything that will be sent">What\'s sent?</string>
+    <string name="send" comment="Feedback form: button that sends the feedback">Send</string>
+    <string name="feedback_sent" comment="Toast shown after the feedback is sent">Thanks! Your feedback was sent.</string>
+    <string name="feedback_whats_sent_title" comment="Title of the screen listing everything that's sent with the feedback">What\'s sent</string>
+    <string name="feedback_whats_sent_intro" comment="Introduction of the screen listing everything that's sent with the feedback">Your message and email go to the EtchDroid developers along with what\'s below. Sentry, the service that receives them, also adds standard technical details about your device.</string>
+    <string name="feedback_device" comment="Section heading in the &quot;What's sent&quot; screen: the phone model and Android version">Device</string>
+    <string name="feedback_app" comment="Section heading in the &quot;What's sent&quot; screen: the app version">App</string>
+    <string name="feedback_this_write" comment="Section heading in the &quot;What's sent&quot; screen: the image file and USB drive being written">This write</string>
+    <string name="feedback_recent_steps" comment="Section heading in the &quot;What's sent&quot; screen: a list of the latest things the app did">Recent steps</string>
+    <string name="feedback_view_all" comment="Button in the &quot;What's sent&quot; screen that shows all log lines">View all</string>
+    <plurals name="feedback_log_lines" comment="In the &quot;What's sent&quot; screen, under the log preview">
+        <item quantity="one">%d line</item>
+        <item quantity="other">%d lines</item>
+    </plurals>
+    <string name="close" comment="Content description of the close button of a full-screen dialog">Close</string>
+    <string name="feedback_fatal_suggestion" comment="Displayed in the fatal error screen, instead of asking to report the issue on GitHub, when feedback can be sent">If you can, send us feedback with the steps that led to this error.</string>
+    <string name="feedback_something_wrong" comment="Small button in the &quot;reconnect the USB drive&quot; dialog">Something wrong? Send feedback</string>
 </resources>

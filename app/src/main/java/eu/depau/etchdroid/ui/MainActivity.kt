@@ -41,6 +41,7 @@ import androidx.compose.material.icons.automirrored.outlined.HelpCenter
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.twotone.Check
 import androidx.compose.material.icons.twotone.Clear
+import androidx.compose.material.icons.twotone.Feedback
 import androidx.compose.material.icons.twotone.Info
 import androidx.compose.material.icons.twotone.Policy
 import androidx.compose.material3.AlertDialog
@@ -105,10 +106,12 @@ import eu.depau.etchdroid.massstorage.IUsbMassStorageDeviceDescriptor
 import eu.depau.etchdroid.massstorage.UsbMassStorageDeviceDescriptor
 import eu.depau.etchdroid.plugins.telemetry.Telemetry
 import eu.depau.etchdroid.plugins.telemetry.TelemetryLevel
+import eu.depau.etchdroid.ui.composables.FeedbackSheet
 import eu.depau.etchdroid.ui.composables.MainView
 import eu.depau.etchdroid.ui.composables.ScreenSizeLayoutSelector
 import eu.depau.etchdroid.ui.composables.appiumTag
 import eu.depau.etchdroid.ui.composables.coloredShadow
+import eu.depau.etchdroid.ui.composables.feedbackSupported
 import eu.depau.etchdroid.ui.theme.notSupportedRed
 import eu.depau.etchdroid.ui.theme.partiallySupportedYellow
 import eu.depau.etchdroid.ui.theme.supportedGreen
@@ -292,6 +295,7 @@ class MainActivity : ActivityBase() {
         setContent {
             val snackbarHostState = remember { SnackbarHostState() }
             var telemetryDialogOpen by remember { mutableStateOf(false) }
+            var feedbackOpen by rememberSaveable { mutableStateOf(false) }
 
             fun setTelemetry(enabled: Boolean) {
                 mViewModel.setTelemetry(enabled)
@@ -321,8 +325,12 @@ class MainActivity : ActivityBase() {
                         } else {
                             setTelemetry(true)
                         }
-                    }
+                    },
+                    openFeedback = { feedbackOpen = true },
                 )
+                if (feedbackOpen) {
+                    FeedbackSheet(onDismissRequest = { feedbackOpen = false })
+                }
                 val uiState by mViewModel.state.collectAsState()
                 if (uiState.showWindowsAlertForUri != null) {
                     WindowsImageAlertDialog(
@@ -509,6 +517,7 @@ fun StartView(
     onCTAClick: () -> Unit = {},
     openAboutView: () -> Unit = {},
     toggleTelemetry: () -> Unit = {},
+    openFeedback: () -> Unit = {},
 ) {
     val uiState by viewModel.state.collectAsState()
     var menuOpen by remember { mutableStateOf(false) }
@@ -687,6 +696,32 @@ fun StartView(
                 }
 
                 HorizontalDivider()
+
+                if (feedbackSupported) {
+                    DropdownMenuItem(
+                        enabled = uiState.telemetry,
+                        onClick = {
+                            menuOpen = false
+                            openFeedback()
+                        },
+                        text = {
+                            Column {
+                                Text(stringResource(R.string.send_feedback))
+                                if (!uiState.telemetry) {
+                                    Text(
+                                        stringResource(R.string.feedback_turn_on_telemetry),
+                                        style = MaterialTheme.typography.bodySmall,
+                                    )
+                                }
+                            }
+                        },
+                        leadingIcon = {
+                            Icon(
+                                imageVector = Icons.TwoTone.Feedback,
+                                contentDescription = null,
+                            )
+                        })
+                }
 
                 DropdownMenuItem(
                     onClick = { openAboutView() },

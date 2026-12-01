@@ -6,16 +6,27 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Feedback
 import androidx.compose.material3.AlertDialogDefaults
 import androidx.compose.material3.BasicAlertDialog
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ColorFilter
@@ -29,11 +40,13 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import eu.depau.etchdroid.R
+import eu.depau.etchdroid.plugins.telemetry.Telemetry
 import eu.depau.etchdroid.utils.exception.base.RecoverableException
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ReconnectUsbDriveDialog(exception: RecoverableException) {
+fun ReconnectUsbDriveDialog(exception: RecoverableException, jobSummary: String? = null) {
+    var feedbackOpen by rememberSaveable { mutableStateOf(false) }
     BasicAlertDialog(
         onDismissRequest = { },
     ) {
@@ -93,8 +106,34 @@ fun ReconnectUsbDriveDialog(exception: RecoverableException) {
 
                 RecoverableExceptionExplanationCard(exception = exception)
 
+                if (feedbackSupported && Telemetry.enabled) {
+                    TextButton(
+                        onClick = { feedbackOpen = true },
+                        modifier = Modifier
+                            .padding(top = 16.dp)
+                            .align(Alignment.Companion.CenterHorizontally),
+                    ) {
+                        Icon(
+                            Icons.Outlined.Feedback,
+                            contentDescription = null,
+                            modifier = Modifier.size(ButtonDefaults.IconSize),
+                        )
+                        Spacer(Modifier.width(ButtonDefaults.IconSpacing))
+                        Text(stringResource(R.string.feedback_something_wrong))
+                    }
+                }
+
                 // Add a little bit of space so the vertical scroll doesn't clip the shadow
                 Spacer(modifier = Modifier.padding(bottom = 4.dp))
+
+                // Opened from the dialog's window, so the screenshot shows the dialog
+                if (feedbackOpen) {
+                    FeedbackSheet(
+                        onDismissRequest = { feedbackOpen = false },
+                        error = exception,
+                        jobSummary = jobSummary,
+                    )
+                }
             }
         }
     }

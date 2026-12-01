@@ -68,6 +68,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -121,6 +122,7 @@ import eu.depau.etchdroid.plugins.telemetry.Telemetry.telemetryTag
 import eu.depau.etchdroid.plugins.telemetry.TelemetryLevel
 import eu.depau.etchdroid.plugins.telemetry.TelemetryTraced
 import eu.depau.etchdroid.service.WorkerService
+import eu.depau.etchdroid.ui.composables.FeedbackSheet
 import eu.depau.etchdroid.ui.composables.GifImage
 import eu.depau.etchdroid.ui.composables.KeepScreenOn
 import eu.depau.etchdroid.ui.composables.MainView
@@ -128,6 +130,8 @@ import eu.depau.etchdroid.ui.composables.ReconnectUsbDriveDialog
 import eu.depau.etchdroid.ui.composables.RecoverableExceptionExplanationCard
 import eu.depau.etchdroid.ui.composables.ScreenSizeLayoutSelector
 import eu.depau.etchdroid.ui.composables.appiumTag
+import eu.depau.etchdroid.ui.composables.feedbackJobSummary
+import eu.depau.etchdroid.ui.composables.feedbackSupported
 import eu.depau.etchdroid.ui.utils.rtlMirror
 import eu.depau.etchdroid.utils.broadcastReceiver
 import eu.depau.etchdroid.utils.exception.InitException
@@ -773,7 +777,14 @@ fun JobInProgressView(
             uiState.destDevice!!,
             uiState.processedBytes
         )
-        ReconnectUsbDriveDialog(exception = uiState.exception as RecoverableException)
+        val context = LocalContext.current
+        val jobSummary = remember(uiState.sourceUri, uiState.destDevice) {
+            feedbackJobSummary(context, uiState.sourceUri!!, uiState.destDevice!!)
+        }
+        ReconnectUsbDriveDialog(
+            exception = uiState.exception as RecoverableException,
+            jobSummary = jobSummary,
+        )
     }
 }
 
@@ -1106,6 +1117,17 @@ fun FatalErrorView(
     jobId: Int,
     device: UsbMassStorageDeviceDescriptor,
 ) {
+    val canSendFeedback = feedbackSupported && Telemetry.enabled
+    var feedbackOpen by rememberSaveable { mutableStateOf(false) }
+    if (feedbackOpen) {
+        val context = LocalContext.current
+        FeedbackSheet(
+            onDismissRequest = { feedbackOpen = false },
+            error = exception,
+            jobSummary = remember { feedbackJobSummary(context, imageUri, device) },
+        )
+    }
+
     FatalErrorViewLayout(
         modifier = Modifier.fillMaxSize(),
         title = {
@@ -1128,7 +1150,10 @@ fun FatalErrorView(
         suggestion = {
             if (exception !is NotEnoughSpaceException) {
                 Text(
-                    text = stringResource(R.string.please_report_fatal_issue),
+                    text = stringResource(
+                        if (canSendFeedback) R.string.feedback_fatal_suggestion
+                        else R.string.please_report_fatal_issue
+                    ),
                     textAlign = TextAlign.Center,
                     style = MaterialTheme.typography.titleMedium.copy(fontSize = 18.sp),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -1147,15 +1172,21 @@ fun FatalErrorView(
         buttons = {
             val context = LocalContext.current
             val activity = context.activity
-            OutlinedButton(onClick = {
-                activity?.startActivity(
-                    Intent(
-                        Intent.ACTION_VIEW,
-                        "https://github.com/etchdroid/etchdroid/issues".toUri()
+            if (canSendFeedback) {
+                OutlinedButton(onClick = { feedbackOpen = true }) {
+                    Text(text = stringResource(R.string.send_feedback))
+                }
+            } else {
+                OutlinedButton(onClick = {
+                    activity?.startActivity(
+                        Intent(
+                            Intent.ACTION_VIEW,
+                            "https://github.com/etchdroid/etchdroid/issues".toUri()
+                        )
                     )
-                )
-            }) {
-                Text(text = stringResource(R.string.view_github_issues))
+                }) {
+                    Text(text = stringResource(R.string.view_github_issues))
+                }
             }
 
             if (exception is VerificationFailedException && activity != null) {
