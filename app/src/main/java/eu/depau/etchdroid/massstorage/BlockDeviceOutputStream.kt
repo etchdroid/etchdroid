@@ -84,6 +84,16 @@ class BlockDeviceOutputStream(
         get() = mCurrentBlockOffset * blockDev.blockSize + mByteBuffer.position()
 
     /**
+     * The byte offset up to which data has actually reached the block device, as opposed to
+     * [mCurrentOffset], which also counts data still buffered or queued for the I/O thread. When
+     * the device fails, the buffered and queued data is lost: resume a failed write from here.
+     * A seek moves it to the new position.
+     */
+    @Volatile
+    var writtenOffset: Long = 0
+        private set
+
+    /**
      * The total size of the block device in bytes.
      */
     private val mSizeBytes: Long
@@ -189,6 +199,8 @@ class BlockDeviceOutputStream(
 
                     require(buffer.position() == 0) { "Buffer position must be 0" }
                     if (buffer.limit() == 0) continue
+                    // Before the partial block below is padded to a full one with device data
+                    val dataEnd = blockNumber * blockDev.blockSize + buffer.limit()
 
                     // Partial block write
                     if ((buffer.limit() % blockDev.blockSize) != 0) {
@@ -217,6 +229,7 @@ class BlockDeviceOutputStream(
                     blockDeviceMutex.withLock {
                         blockDev.write(blockNumber, buffer)
                     }
+                    writtenOffset = dataEnd
                     traceIo("block $blockNumber write done")
                 }
             } catch (e: ClosedReceiveChannelException) {
@@ -316,6 +329,7 @@ class BlockDeviceOutputStream(
         // Jump to the closest block
         mCurrentBlockOffset = newBlockOffset
         mByteBuffer.clear()
+        writtenOffset = newByteOffset
 
         if (newByteOffset % blockDev.blockSize != 0L) {
             // Read the part between the start of the new block and the sought position. This must

@@ -11,8 +11,10 @@ import kotlinx.coroutines.debug.DebugProbes
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import me.jahnen.libaums.core.usb.PipeException
+import me.jahnen.libaums.core.driver.BlockDeviceDriver
 import me.jahnen.libaums.libusbcommunication.LibusbError
 import me.jahnen.libaums.libusbcommunication.LibusbException
+import org.junit.jupiter.api.Assertions.assertArrayEquals
 import org.junit.jupiter.api.AfterAll
 import org.junit.jupiter.api.BeforeAll
 import org.junit.jupiter.api.Test
@@ -22,6 +24,7 @@ import org.junit.jupiter.api.extension.ExtendWith
 import org.robolectric.annotation.Config
 import tech.apter.junit.jupiter.robolectric.RobolectricExtension
 import java.io.IOException
+import java.nio.ByteBuffer
 import java.util.Random
 
 @ExperimentalCoroutinesApi
@@ -155,6 +158,49 @@ class WorkerServiceFlowTest {
             assert(cause is IOException)
             assert(cause!!.message!!.contains("MAX_RECOVERY_ATTEMPTS"))
         }
+    }
+
+    @Test
+    fun testUnplugMidWriteReportsOnlyWrittenData() = runBlocking {
+        val image = ByteArray((BUFFER_BLOCKS * 512 * 8).toInt())
+        Random().nextBytes(image)
+
+        val memDev = MemoryBufferBlockDeviceDriver(BUFFER_BLOCKS * 512 * 8, 512).apply {
+            throwAtBlockOffset = BUFFER_BLOCKS * 2L
+            exceptionToThrow = { IOException("MAX_RECOVERY_ATTEMPTS Exceeded") }
+        }
+        // A slow device keeps the writer ahead of the I/O thread, so there is always data queued
+        // but not yet written when the device fails.
+        val blockDev = object : BlockDeviceDriver by memDev {
+            override fun write(deviceOffset: Long, buffer: ByteBuffer) {
+                Thread.sleep(50)
+                memDev.write(deviceOffset, buffer)
+            }
+        }
+
+        // The job resumes from the last reported offset: everything before it must be on the
+        // device, including what was still queued for the I/O thread when the device failed.
+        var reportedOffset = 0L
+        assertThrows<UsbCommunicationException> {
+            withTimeout(1000) {
+                WorkerServiceFlowImpl.writeImage(
+                    image.inputStream(),
+                    blockDev,
+                    image.size.toLong(),
+                    BUFFER_BLOCKS * 512,
+                    0L,
+                    { reportedOffset = it },
+                    coroutineScope,
+                    grabWakeLock = {},
+                    sendProgressUpdate = { _, _, _, _ -> }
+                )
+            }
+        }
+
+        assertArrayEquals(
+            image.copyOf(reportedOffset.toInt()),
+            memDev.backingBuffer.copyOf(reportedOffset.toInt())
+        )
     }
 
     @Test

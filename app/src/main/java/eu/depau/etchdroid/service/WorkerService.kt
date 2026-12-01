@@ -706,7 +706,9 @@ object WorkerServiceFlowImpl {
                         throw UsbCommunicationException(e)
                     }
                     currentOffset += read
-                    notifyCurrentOffset(currentOffset)
+                    // Not currentOffset: data still queued in dst is lost if the device fails, so
+                    // a resume from there would leave a hole that only verification would catch.
+                    notifyCurrentOffset(dst.writtenOffset)
 
                     sendProgressUpdate(read, currentOffset, imageSize, false)
                 }
@@ -720,6 +722,7 @@ object WorkerServiceFlowImpl {
                     Telemetry.warning("Failed to flush USB drive: ${e.message}")
                     throw UsbCommunicationException(e)
                 }
+                notifyCurrentOffset(dst.writtenOffset)
             }
         } finally {
             src.close()
