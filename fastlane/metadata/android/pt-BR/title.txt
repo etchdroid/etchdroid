@@ -1,1 +1,1 @@
-Gravador ISO para USB EtchDroid
+EtchDroid: Gravador ISO p/ USB

@@ -19,7 +19,7 @@ Use-o para fazer uma unidade USB inicializável quando seu laptop morrer ou quan
 ❌ ISOs Oficiais do Microsoft Windows
 ⚠️ Imagens da comunidade do Windows, feitas para o EtchDroid (CUIDADO: elas podem conter vírus!)
 ❌ Imagens DMG da Apple
-❌ Distribuições mais antigas do GNU/Linux (cerca de 2010, como o Damn Small Linux)
+❌ Distribuições mais antigas do GNU/Linux (anteriores a 2010, como o Damn Small Linux)
 
 
-O código fonte está no GitHub: https://github.com/Depau/EtchDroid.
+O código fonte está no GitHub: https://github.com/EtchDroid/EtchDroid
