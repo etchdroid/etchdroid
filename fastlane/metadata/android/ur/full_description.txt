@@ -9,11 +9,11 @@ EtchDroid ایک اوپن سورس ایپ ہے جو USB ڈرائیوز پر ام
 
 ✅ USB SD کارڈ اڈاپٹرز
 
-✅ USB ہارڈ ڈرائیوز / SSDs
+❌ USB ہارڈ ڈرائیوز / SSDs
 
 ❌ USB ڈاکس اور ہبز
 
-❌ بیرونی SD کارڈ سلاٹس
+❌ اندرونی SD کارڈ سلاٹ
 
 ❌ آپٹیکل یا فلاپی ڈسک ڈرائیوز
 
@@ -38,4 +38,4 @@ EtchDroid ایک اوپن سورس ایپ ہے جو USB ڈرائیوز پر ام
 
 سورس کوڈ GitHub پر موجود ہے:
 
-https://github.com/EtchDroid/EtchDroid⁠�
+https://github.com/EtchDroid/EtchDroid
