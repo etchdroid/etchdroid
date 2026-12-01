@@ -2,7 +2,7 @@
 <resources>
     <string name="cancel" comment="Cancel string, used all over the place">منسوخ کریں</string>
     <string name="write_finished" comment="Notification title when the write operation is successful">لکھنے کا عمل مکمل ہو گیا</string>
-    <string name="success_notif_content_text" comment=" Notification title when the write operation is successful. Parameters: filename, device name">%2$s پر کامیابی سے لکھ دیا گیا%2$s</string>
+    <string name="success_notif_content_text" comment=" Notification title when the write operation is successful. Parameters: filename, device name">%1$s کو کامیابی سے %2$s پر لکھ دیا گیا</string>
     <string name="write_failed" comment="Notification title when a non-recoverable error occurs">لکھنے میں ناکامی</string>
     <string name="action_required" comment="Notification title when a recoverable error occurs">کارروائی ضروری ہے</string>
     <string name="notif_channel_job_progress_desc" comment="Notification channel description for long-running job progress, shown in Android settings">موجودہ کام کی پیش رفت دکھانے کے لیے استعمال ہوتا ہے</string>
@@ -54,7 +54,7 @@
     <string name="devices" comment="Title of the section that lists all the supported device types">ڈیوائسز</string>
     <string name="usb_flash_drives" comment="Device type">USB فلیش ڈرائیوز</string>
     <string name="memory_cards_using_a_usb_adapter" comment="Device type">USB اڈاپٹر کے ذریعے میموری کارڈز</string>
-    <string name="usb_hard_drives_ssds_some_might_work" comment="Device type">…USB ہارڈ ڈرائیوز / SSDs (کچھ کام کر سکتی ہیں)</string>
+    <string name="usb_hard_drives_ssds_some_might_work" comment="Device type">USB ہارڈ ڈرائیوز / SSDs (کچھ کام کر سکتی ہیں)</string>
     <string name="usb_docks_and_hubs_might_have_power_issues" comment="Device type">USB ڈاکس اور ہبز (ان میں بجلی سے متعلق مسائل ہو سکتے ہیں)</string>
     <string name="memory_cards_using_the_internal_slot" comment="Device type">اندرونی سلاٹ کے ذریعے میموری کارڈز</string>
     <string name="optical_disk_drives" comment="Device type">آپٹیکل ڈسک ڈرائیوز</string>
@@ -64,13 +64,13 @@
     <string name="disk_images" comment="Title of the section that lists all the supported image types">ڈسک امیجز</string>
     <string name="microsoft_windows_isos_any_version" comment="Image type">Microsoft Windows ISOs، کسی بھی ورژن کی</string>
     <string name="apple_dmg_disk_images" comment="Image type">Apple DMG ڈسک امیجز</string>
-    <string name="arch_linux_ubuntu_debian_fedora_pop_os_linux_mint_freebsd_etc" comment="Image type">Klibusb کی اپ ڈیٹس اور بگ فکسز سے ایسی USB ڈرائیوز اور Android ڈیوائسز کے ساتھ قابلِ اعتماد کارکردگی بہتر ہوگی جو آسانی سے مطابقت نہیں رکھتیں۔\n• ترجمے میں بہتری اور اپ ڈیٹس۔</string>
+    <string name="arch_linux_ubuntu_debian_fedora_pop_os_linux_mint_freebsd_etc" comment="Image type">Arch Linux، Ubuntu، Debian، Fedora، pop!_OS، Linux Mint، FreeBSD وغیرہ</string>
     <string name="other_modern_gnu_linux_and_bsd_distributions_live_isos" comment="Image type">دیگر جدید GNU/Linux اور BSD ڈسٹری بیوشنز کی لائیو ISOs</string>
     <string name="raspberry_pi_sd_card_images_unzip_first" comment="Image type">Raspberry Pi کی SD کارڈ امیجز (پہلے ZIP فائل کو Extract کریں!)</string>
     <string name="any_other_image_that_works_with_balena_etcher_or_dd" comment="Image type">کوئی بھی دوسری امیج جو Balena Etcher یا dd کے ساتھ کام کرتی ہو</string>
     <string name="older_gnu_linux_distributions_isos_2010" comment="Image type">پرانی GNU/Linux ڈسٹری بیوشنز کی ISOs (2010 سے پہلے)</string>
     <string name="support_for_dmg_images_was_removed" comment="At the end of the supported devices and images page we state that DMGs are no longer supported; the parameter is replaced with the word &quot;GitHub&quot;">EtchDroid 2.0 میں DMG امیجز کی معاونت ختم کر دی گئی ہے۔ پرانے ورژنز %1$s سے ڈاؤن لوڈ کیے جا سکتے ہیں۔</string>
-    <string name="developed_by" comment="Displayed in the about page; parameters are: author name, the word &quot;contributors&quot; (translated separately), &quot;GitHub&quot;">%1$s اور دیگر %2$s نے تیار کیا۔ سورس کوڈ %3$s پر دستیاب ہے۔ GNU GPL v3 لائسنس کے تحت جاری کیا گیا ہے۔</string>
+    <string name="developed_by" comment="Displayed in the about page; parameters are: author name, the word &quot;contributors&quot; (translated separately), &quot;GitHub&quot;">%1$s اور دیگر %2$s نے تیار کیا۔\nسورس کوڈ %3$s پر دستیاب ہے۔\nGNU GPL v3 لائسنس کے تحت جاری کیا گیا ہے۔</string>
     <string name="contributors" comment="Part of the following sentence: &quot;Developed by Author Name and other contributors&quot;">معاونین</string>
     <string name="website" comment="Displayed in the about page links; keep it very short!">ویب سائٹ</string>
     <string name="support_the_project" comment="Displayed in the about page links; keep it short!">مالی تعاون کریں</string>
@@ -110,7 +110,7 @@
     <string name="the_usb_drive_is_too_large" comment="Error message">USB ڈرائیو بہت بڑی ہے اور EtchDroid اسے سپورٹ نہیں کرتا۔</string>
     <string name="the_image_is_is_larger_than_the_device" comment="Error message; parameters are the image file size and the device size">امیج (%1$s)، ڈیوائس (%2$s) سے بڑی ہے</string>
     <string name="could_not_open_the_source_file" comment="Error message">سورس فائل کھولی نہیں جا سکی</string>
-    <string name="an_unknown_error_occurred" comment="Error message; parameter is the underlying error message">ایک نامعلوم خرابی پیش آگئی %1$s</string>
+    <string name="an_unknown_error_occurred" comment="Error message; parameter is the underlying error message">ایک نامعلوم خرابی پیش آگئی: %1$s</string>
     <string name="the_usb_drive_was_unplugged" comment="Error message">USB ڈرائیو منقطع ہو گئی</string>
     <string name="the_usb_drive_stopped_responding" comment="Error message">USB ڈرائیو نے جواب دینا بند کر دیا</string>
     <string name="the_usb_device_content_does_not_match_the_image" comment="Error message displayed when the verification failed">USB ڈیوائس کا مواد امیج سے مطابقت نہیں رکھتا</string>
@@ -123,9 +123,9 @@
     <string name="worker_null_device_error" comment="Error message displayed when users get a mysterious NullPointerException while starting a new write. The original translation tries to give the user a general idea of the issue without being too technical.">لکھنے کی کوشش شروع کی گئی، لیکن بدقسمتی سے اس دوران کچھ معلومات ضائع ہو گئیں۔ براہِ کرم دوبارہ کوشش کریں۔</string>
     <string name="please_report_fatal_issue" comment="Displayed in the fatal error screen, prompting the users to report the issue on GitHub along with the steps to reproduce it">اگر ممکن ہو تو، براہِ کرم اس مسئلے کی اطلاع GitHub پر دیں اور ان مراحل کی تفصیل بھی بتائیں جن کی وجہ سے یہ خرابی پیش آئی۔</string>
     <string name="view_github_issues" comment="Displayed in the fatal error screen, in a small button. When pressed, the app opens the GitHub issues page. Since the button is small, please keep this short. You can replace it with &quot;GitHub issues&quot; if &quot;View GitHub issues&quot; is too long in your language.">GitHub کے مسائل دیکھیں</string>
-    <string name="telemetry" comment="Displayed in the menu if the current app build may send telemetry (Google Play builds)">دور پیمانی</string>
+    <string name="telemetry" comment="Displayed in the menu if the current app build may send telemetry (Google Play builds)">ٹیلی میٹری</string>
     <string name="privacy_policy" comment="Displayed in the app menu, as well as in other links to the privacy policy">رازداری کی پالیسی</string>
-    <string name="telemetry_rationale" comment="Displayed in builds with telemetry enabled (Google Play) when the user tries to opt-out of telemetry to try to convince them not to. '%1$s' is replaced with a link to the privacy policy; the `privacy_policy` string is used.">EtchDroid آپ کی رازداری کا احترام کرتا ہے اور ایپ کے مسائل کی جانچ کے لیے صرف کم سے کم ٹیلی میٹری استعمال کرتا ہے۔ ہماری اوپن سورس کمیونٹی کا حصہ بنیں—ٹیلی میٹری فعال رکھیں اور سب کے لیے EtchDroid کو بہتر بنانے میں مدد کریں! ہم کسی بھی ایسی ذاتی معلومات کو جمع نہیں کرتے جن سے آپ کی شناخت ہو سکے۔ شفافیت پر یقین رکھتے ہوئے ہم آپ کو بتانا چاہتے ہیں کہ کھولی گئی امیج فائلوں کے نام اور USB ڈیوائس IDs گمنام طور پر جمع کیے جاتے ہیں تاکہ مخصوص ہارڈویئر سے متعلق مسائل کی تشخیص میں مدد مل سکے۔ جب تک آپ کی امیج فائلوں کے نام یا ڈیوائس IDs انتہائی حساس نہ ہوں، اس ڈیٹا کو شیئر کرنا محفوظ ہے۔ (%1$s)</string>
+    <string name="telemetry_rationale" comment="Displayed in builds with telemetry enabled (Google Play) when the user tries to opt-out of telemetry to try to convince them not to. '%1$s' is replaced with a link to the privacy policy; the `privacy_policy` string is used.">EtchDroid آپ کی رازداری کا احترام کرتا ہے اور ایپ کے مسائل کی جانچ کے لیے صرف کم سے کم ٹیلی میٹری استعمال کرتا ہے۔\n\nہماری اوپن سورس کمیونٹی کا حصہ بنیں—ٹیلی میٹری فعال رکھیں اور سب کے لیے EtchDroid کو بہتر بنانے میں مدد کریں!\n\nہم کسی بھی ایسی ذاتی معلومات کو جمع نہیں کرتے جن سے آپ کی شناخت ہو سکے۔ شفافیت پر یقین رکھتے ہوئے ہم آپ کو بتانا چاہتے ہیں کہ کھولی گئی امیج فائلوں کے نام اور USB ڈیوائس IDs گمنام طور پر جمع کیے جاتے ہیں تاکہ مخصوص ہارڈویئر سے متعلق مسائل کی تشخیص میں مدد مل سکے۔ جب تک آپ کی امیج فائلوں کے نام یا ڈیوائس IDs انتہائی حساس نہ ہوں، اس ڈیٹا کو شیئر کرنا محفوظ ہے۔ (%1$s)</string>
     <string name="we_need_your_help" comment="Title of the dialog that asks the user to enable telemetry">ہمیں آپ کی مدد چاہیے!</string>
     <string name="telemetry_icon" comment="Description of the telemetry icon for accessibility purposes">ٹیلی میٹری کا آئیکن</string>
     <string name="telemetry_opt_out" comment="Button to opt-out of telemetry; it can be translated as &quot;Disable telemetry&quot; if it fits better in the target language">انکار کریں</string>
