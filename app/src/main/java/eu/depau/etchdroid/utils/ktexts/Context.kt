@@ -43,7 +43,7 @@ fun Context.requestUsbPermission(usbDevice: UsbDevice, pendingIntent: PendingInt
             usbDevice, pendingIntent
         )
     } catch (e: IllegalArgumentException) {
-        Telemetry.captureException("UsbManager.requestPermission failed", e)
+        Telemetry.warning("UsbManager.requestPermission failed: $e", "usb")
         toast(getString(R.string.usb_permission_request_failed), Toast.LENGTH_LONG)
     }
 }

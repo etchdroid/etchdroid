@@ -414,20 +414,18 @@ class WorkerService : LifecycleService() {
                 )
 
                 if (blockDev.blocks < 0) {
-                    Telemetry.captureMessage(
-                        "Device is too large: " +
-                                "num blocks: ${blockDev.blocks}"
-                    )
+                    Telemetry.warning("Device is too large: num blocks: ${blockDev.blocks}", "worker")
                     throw UsbDriveTooLargeException()
                 }
 
                 imageSize = mSourceUri.getFileSize(this@WorkerService)
 
                 if (devSize < imageSize) {
-                    Telemetry.captureMessage(
+                    Telemetry.warning(
                         "Device size is smaller than image size: " +
                                 "device: ${devSize.toHRSize(false)}, " +
-                                "image: ${imageSize.toHRSize(false)}"
+                                "image: ${imageSize.toHRSize(false)}",
+                        "worker"
                     )
                     throw NotEnoughSpaceException(sourceSize = imageSize, destSize = devSize)
                 }

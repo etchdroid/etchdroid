@@ -166,18 +166,16 @@ object Telemetry : ITelemetry {
                     it.sessionReplay.sessionSampleRate = SAMPLE_RATE
                     it.sessionReplay.onErrorSampleRate = ERROR_SAMPLE_RATE
 
-                    // Recoverable, environmental failures (USB stalls/unplugs, init
-                    // failures, libusb errors) aren't app bugs: keep them for
-                    // visibility but downgrade to WARNING + tag so they don't pollute
-                    // the error page.
+                    // Recoverable, environmental failures (USB stalls/unplugs, init failures,
+                    // libusb errors, drives the image doesn't fit on) aren't app bugs, and
+                    // they are most of the volume: sending them used up the whole error quota
+                    // within hours. Crashlytics still records them (non-fatals are free).
                     it.beforeSend = SentryOptions.BeforeSendCallback { event, _ ->
                         // Coroutine cancellation is normal control flow, never an error.
-                        if (event.throwable is CancellationException)
+                        if (event.throwable is CancellationException ||
+                            event.throwable.isEnvironmentalFault()
+                        )
                             return@BeforeSendCallback null
-                        if (event.throwable.isEnvironmentalFault()) {
-                            event.level = SentryLevel.WARNING
-                            event.setTag("recoverable", "true")
-                        }
                         event
                     }
                 }
