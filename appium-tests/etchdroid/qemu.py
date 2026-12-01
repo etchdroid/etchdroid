@@ -76,7 +76,10 @@ class QEMUController:
         self._monitor_sock.connect(self.monitor_path)
         self._monitor_sock.settimeout(3)
 
-        self._monitor = pexpect.socket_pexpect.SocketSpawn(self._monitor_sock, timeout=1)
+        # HMP reads its input one byte per main-loop iteration and redraws the line on every
+        # byte, so a long command on a busy CI host (KVM guest doing USB I/O, screen recording)
+        # can take several seconds just to be echoed back.
+        self._monitor = pexpect.socket_pexpect.SocketSpawn(self._monitor_sock, timeout=30)
 
         try:
             self._monitor.expect(r"QEMU (?:\d.?)+ monitor - type 'help' for more information")
@@ -101,7 +104,7 @@ class QEMUController:
         self.close()
 
     def _monitor_expect_prompt(self):
-        self._monitor.expect(r"\(qemu\) ", timeout=1)
+        self._monitor.expect(r"\(qemu\) ")
 
     def _monitor_send_command(self, command: str):
         print("Sending monitor command:", command.strip())
