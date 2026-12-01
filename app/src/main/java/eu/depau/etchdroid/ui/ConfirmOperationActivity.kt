@@ -725,6 +725,8 @@ fun LayFlatOnTableBottomSheet(
 
     // The gravity sensor animation and the skip button can both complete; make sure only one
     // of them fires onReady, or two write jobs will be started that fight over the USB device.
+    // onReady fires before the sheet hides: a dismissal racing the hide animation (a tap on the
+    // scrim, a drag) removes the sheet and cancels the coroutine, which would drop onReady.
     var readyFired by remember { mutableStateOf(false) }
     val fireOnReady: () -> Unit = {
         if (!readyFired) {
@@ -751,8 +753,8 @@ fun LayFlatOnTableBottomSheet(
                 var hideSheet by remember { mutableStateOf(false) }
                 LaunchedEffect(hideSheet) {
                     if (hideSheet) {
-                        sheetState.hide()
                         fireOnReady()
+                        sheetState.hide()
                     }
                 }
                 Button(onClick = { hideSheet = true }) {
@@ -845,8 +847,8 @@ fun LayFlatOnTableBottomSheet(
                     )
                     LaunchedEffect(progress) {
                         if (progress == 1f) {
-                            sheetState.hide()
                             fireOnReady()
+                            sheetState.hide()
                         }
                     }
                 }
@@ -861,8 +863,8 @@ fun LayFlatOnTableBottomSheet(
                 var hideSheet by remember { mutableStateOf(false) }
                 LaunchedEffect(hideSheet) {
                     if (hideSheet) {
-                        sheetState.hide()
                         fireOnReady()
+                        sheetState.hide()
                     }
                 }
                 OutlinedButton(onClick = { hideSheet = true }) {
