@@ -14,7 +14,9 @@ import com.google.firebase.crashlytics.FirebaseCrashlytics
 import com.google.firebase.crashlytics.crashlytics
 import eu.depau.etchdroid.BuildConfig
 import eu.depau.etchdroid.utils.exception.base.isEnvironmentalFault
+import io.sentry.Attachment
 import io.sentry.Breadcrumb
+import io.sentry.Hint
 import io.sentry.IScope
 import io.sentry.Sentry
 import io.sentry.SentryLevel
@@ -22,6 +24,7 @@ import io.sentry.SentryOptions
 import io.sentry.android.core.SentryAndroid
 import io.sentry.compose.SentryModifier.sentryTag
 import io.sentry.compose.SentryTraced
+import io.sentry.protocol.Feedback
 import kotlinx.coroutines.CancellationException
 import eu.depau.etchdroid.plugins.telemetry.DummyTelemetry.telemetryTag as dummyTelemetryTag
 
@@ -33,6 +36,10 @@ internal const val ERROR_SAMPLE_RATE = 1.0
 
 internal const val PREFS_NAME = "telemetry"
 internal const val PREFS_ENABLED_KEY = "telemetry_enabled"
+
+/** Set on errors the user chose to send along with feedback. */
+internal const val USER_REPORTED_TAG = "user_reported"
+internal const val MAX_FEEDBACK_BREADCRUMBS = 20
 
 internal fun TelemetryLevel.toSentry(): SentryLevel = when (this) {
     TelemetryLevel.DEBUG -> SentryLevel.DEBUG
@@ -171,6 +178,9 @@ object Telemetry : ITelemetry {
                     // they are most of the volume: sending them used up the whole error quota
                     // within hours. Crashlytics still records them (non-fatals are free).
                     it.beforeSend = SentryOptions.BeforeSendCallback { event, _ ->
+                        // The user sent this error with feedback: always keep it.
+                        if (event.getTag(USER_REPORTED_TAG) == "true")
+                            return@BeforeSendCallback event
                         // Coroutine cancellation is normal control flow, never an error.
                         if (event.throwable is CancellationException ||
                             event.throwable.isEnvironmentalFault()
@@ -336,5 +346,50 @@ object Telemetry : ITelemetry {
         return Sentry.captureMessage(message, level.toSentry()) {
             sentryScopeAdapter(it).callback()
         }.toString()
+    }
+
+    override fun recentBreadcrumbs(): List<TelemetryBreadcrumb> {
+        var breadcrumbs = emptyList<TelemetryBreadcrumb>()
+        Sentry.configureScope { scope ->
+            breadcrumbs = scope.breadcrumbs
+                .filter { it.message != null }
+                .takeLast(MAX_FEEDBACK_BREADCRUMBS)
+                .map {
+                    TelemetryBreadcrumb(
+                        timestamp = it.timestamp,
+                        message = it.message,
+                        category = it.category,
+                        level = it.level?.toWrapper(),
+                    )
+                }
+        }
+        return breadcrumbs
+    }
+
+    override fun sendFeedback(
+        message: String,
+        email: String?,
+        error: Throwable?,
+        attachments: List<FeedbackAttachment>,
+    ) {
+        if (!enabled)
+            return
+
+        val feedback = Feedback(message)
+        feedback.contactEmail = email
+        if (error != null) {
+            feedback.setAssociatedEventId(Sentry.captureException(error) {
+                it.setTag(USER_REPORTED_TAG, "true")
+            })
+        }
+        // Attachments are separate envelope items: if their quota is used up, Sentry drops them
+        // and still accepts the feedback.
+        val hint = Hint()
+        for (attachment in attachments) {
+            hint.addAttachment(
+                Attachment(attachment.bytes, attachment.filename, attachment.contentType)
+            )
+        }
+        Sentry.feedback().capture(feedback, hint)
     }
 }

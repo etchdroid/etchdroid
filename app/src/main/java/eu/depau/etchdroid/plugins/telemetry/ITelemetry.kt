@@ -195,6 +195,23 @@ interface ITelemetry {
         callback: ITelemetryScope.() -> Unit = {},
     ): String
 
+    /** The latest breadcrumbs, oldest first, as shown to the user before sending feedback. */
+    fun recentBreadcrumbs(): List<TelemetryBreadcrumb> = emptyList()
+
+    /**
+     * Sends user feedback. With [error], the error is reported too, even when it would normally
+     * be filtered out, and the feedback is linked to it. Only builds that are not a stub and have
+     * telemetry [enabled] send anything.
+     */
+    fun sendFeedback(
+        message: String,
+        email: String?,
+        error: Throwable?,
+        attachments: List<FeedbackAttachment>,
+    ) {
+    }
 }
+
+class FeedbackAttachment(val filename: String, val contentType: String, val bytes: ByteArray)
 
 
