@@ -22,12 +22,14 @@ import org.junit.jupiter.api.Assertions.fail
 import org.junit.jupiter.api.BeforeAll
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertDoesNotThrow
+import org.junit.jupiter.api.assertThrows
 import org.junit.jupiter.api.extension.ExtendWith
 import org.robolectric.annotation.Config
 import tech.apter.junit.jupiter.robolectric.RobolectricExtension
 import java.io.IOException
 import java.lang.Math.min
 import java.nio.ByteBuffer
+import java.util.Random
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.atomic.AtomicInteger
 import kotlin.time.Duration.Companion.milliseconds
@@ -488,6 +490,180 @@ class BlockDeviceOutputStreamTest {
             assertEquals(1.toByte(), dev.backingBuffer[513])
             assertEquals(1.toByte(), dev.backingBuffer[3 * blockSize - 1])
             assertEquals(0.toByte(), dev.backingBuffer[3 * blockSize])
+        }
+    }
+
+    private fun newNearEndStream(dev: MemoryBufferBlockDeviceDriver, bufferBlocks: Long = 8) =
+        BlockDeviceOutputStream(
+            dev, coroutineScope = coroutineScope, bufferBlocks = bufferBlocks, queueSize = 4
+        )
+
+    /** Non-zero, position-dependent test data, so that it can't be mistaken for a blank device. */
+    private fun testPattern(size: Int, salt: Int = 0) =
+        ByteArray(size) { ((it + salt * 7) % 251 + 1).toByte() }
+
+    @Test
+    fun testFlushNearDeviceEnd() = runBlocking {
+        // Committing a partially filled buffer close to the end of the device used to allocate a
+        // replacement buffer that was too small to hold the unfinished block
+        val blockSize = 512
+        val devSize = 64 * blockSize
+
+        for (tail in listOf(1, 100, 255, 256, 257, 411, 511, 512, 513, 1000)) {
+            val data = testPattern(devSize)
+            val head = devSize - tail
+
+            // Flush, then keep writing until the end of the device
+            MemoryBufferBlockDeviceDriver(devSize.toLong(), blockSize).let { dev ->
+                val stream = newNearEndStream(dev)
+                stream.writeAsync(data, 0, head)
+                stream.flushAsync()
+                stream.writeAsync(data, head, tail)
+                stream.closeAsync()
+                assertArrayEquals(data, dev.backingBuffer, "flush then fill, tail=$tail")
+            }
+
+            // Close right away (data ending close to the end of the device)
+            MemoryBufferBlockDeviceDriver(devSize.toLong(), blockSize).let { dev ->
+                val stream = newNearEndStream(dev)
+                stream.writeAsync(data, 0, head)
+                stream.closeAsync()
+                val expected = ByteArray(devSize).also { data.copyInto(it, 0, 0, head) }
+                assertArrayEquals(expected, dev.backingBuffer, "close, tail=$tail")
+            }
+        }
+    }
+
+    @Test
+    fun testSeekBackAfterWritingWholeDevice() = runBlocking {
+        // Once the last block is committed the replacement buffer is empty (zero capacity), but a
+        // seek to an unaligned position must still be able to load the block it lands in
+        val blockSize = 512
+        val devSize = 64 * blockSize
+
+        for (back in listOf(1, 100, 511, 512, 513, 1000, 5 * blockSize + 3)) {
+            val data = testPattern(devSize)
+            val sentinel = testPattern(back, salt = 99)
+
+            val dev = MemoryBufferBlockDeviceDriver(devSize.toLong(), blockSize)
+            val stream = newNearEndStream(dev)
+            stream.writeAsync(data)
+            assertEquals(-back.toLong(), stream.seekAsync(-back.toLong()))
+            stream.writeAsync(sentinel)
+            stream.closeAsync()
+
+            val expected = data.copyOf().also { sentinel.copyInto(it, devSize - back) }
+            assertArrayEquals(expected, dev.backingBuffer, "back=$back")
+        }
+    }
+
+    @Test
+    fun testSeekAfterFlushNearDeviceEnd() = runBlocking {
+        // After a flush near the end of the device the replacement buffer can be smaller than one
+        // block; seeking to a position that is not block-aligned must still work
+        val blockSize = 512
+        val devSize = 64 * blockSize
+
+        for (tail in listOf(1, 100, 300, 400, 511, 512, 700)) {
+            for (seek in listOf(-3L, -50L, -400L, -513L, 1L, 50L, 99L)) {
+                val data = testPattern(devSize)
+                val head = devSize - tail
+                val target = (head + seek).toInt()
+                if (target < 0 || target > devSize) continue
+
+                val dev = MemoryBufferBlockDeviceDriver(devSize.toLong(), blockSize)
+                val stream = newNearEndStream(dev)
+                stream.writeAsync(data, 0, head)
+                stream.flushAsync()
+                assertEquals(seek, stream.seekAsync(seek))
+                val sentinel = testPattern(devSize - target, salt = 42)
+                stream.writeAsync(sentinel)
+                stream.closeAsync()
+
+                // Everything before the seek target is the original data (or untouched zeros if
+                // the seek skipped forward over a gap), everything after it is the sentinel
+                val expected = data.copyOf(head).copyOf(devSize)
+                if (target > head) expected.fill(0, head, target)
+                sentinel.copyInto(expected, target)
+                assertArrayEquals(expected, dev.backingBuffer, "tail=$tail seek=$seek")
+            }
+        }
+    }
+
+    @Test
+    fun testSeekNearEndDoesNotAllowWritingPastEnd() = runBlocking {
+        // After a seek the buffer must not be larger than the space left on the device
+        val blockSize = 512
+        val devSize = 64 * blockSize
+        val start = devSize - 2 * blockSize + 10
+
+        val dev = MemoryBufferBlockDeviceDriver(devSize.toLong(), blockSize)
+        val stream = newNearEndStream(dev)
+        assertEquals(start.toLong(), stream.seekAsync(start.toLong()))
+
+        val data = testPattern(2 * blockSize)
+        assertThrows<IOException> { stream.writeAsync(data) }
+        stream.closeAsync()
+
+        // Everything that fit before the end of the device was written
+        val expected = ByteArray(devSize)
+        data.copyInto(expected, start, 0, devSize - start)
+        assertArrayEquals(expected, dev.backingBuffer)
+    }
+
+    @Test
+    fun testRandomWriteFlushSeekSequences() = runBlocking {
+        // Compare the stream against a trivial model (a byte array and a cursor) over random
+        // sequences of writes, flushes and seeks, on small devices where buffer boundaries,
+        // partial blocks and the end of the device are all hit frequently
+        for (seed in 0 until 300) {
+            val rnd = Random(seed.toLong())
+            val blockSize = listOf(64, 100, 512)[rnd.nextInt(3)]
+            val devBlocks = 1 + rnd.nextInt(12)
+            val bufferBlocks = listOf(1L, 2L, 3L, 8L)[rnd.nextInt(4)]
+            val devSize = devBlocks * blockSize
+
+            val dev = MemoryBufferBlockDeviceDriver(devSize.toLong(), blockSize)
+            dev.fillWithRandom(seed.toLong())
+            val model = dev.backingBuffer.copyOf()
+            var cursor = 0
+
+            val stream = newNearEndStream(dev, bufferBlocks)
+            val log = StringBuilder("seed=$seed bs=$blockSize blocks=$devBlocks buf=$bufferBlocks")
+
+            repeat(1 + rnd.nextInt(25)) {
+                when (rnd.nextInt(3)) {
+                    0 -> {
+                        val n = rnd.nextInt(3 * blockSize * bufferBlocks.toInt())
+                        val bytes = ByteArray(n).also { rnd.nextBytes(it) }
+                        log.append(" write($n)@$cursor")
+                        val fits = minOf(n, devSize - cursor)
+                        if (n > fits) {
+                            assertThrows<IOException>(log.toString()) { stream.writeAsync(bytes) }
+                        } else {
+                            stream.writeAsync(bytes)
+                        }
+                        bytes.copyInto(model, cursor, 0, fits)
+                        cursor += fits
+                    }
+
+                    1 -> {
+                        log.append(" flush")
+                        stream.flushAsync()
+                    }
+
+                    else -> {
+                        val offset = (rnd.nextInt(2 * devSize + 1) - devSize).toLong()
+                        val expectedSkip = (cursor + offset).coerceIn(0L, devSize.toLong()) - cursor
+                        log.append(" seek($offset)@$cursor")
+                        assertEquals(expectedSkip, stream.seekAsync(offset), log.toString())
+                        cursor += expectedSkip.toInt()
+                    }
+                }
+            }
+
+            stream.closeAsync()
+            assertArrayEquals(model, dev.backingBuffer, log.toString())
         }
     }
 
