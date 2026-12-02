@@ -1,5 +1,6 @@
 import pytest
 import traceback as _tb
+from functools import partial
 from pathlib import Path
 
 from etchdroid.config import Config
@@ -51,6 +52,25 @@ def _denoised_logcat(name: str) -> str:
         # the raw, un-denoised log.
         return f"(denoised logcat unavailable: {e})"
     return text or "(denoised logcat is empty)"
+
+
+# The CI VM has no GPU, so the guest renders in software, and now and then hwui's RenderThread
+# aborts on a GL error ("GL errors!"), killing the app or System UI mid-test. That's the
+# emulator, not EtchDroid: such a test gets one more try. The VM recovers without a restart
+# (the tests after a crash keep passing), and passed tests aren't run again.
+def _guest_gl_crashed(name: str) -> bool:
+    if not Config.LOGCAT_DIR:
+        return False
+    try:
+        log = (Path(Config.LOGCAT_DIR) / f"{name}.log").read_text(errors="replace")
+    except OSError:
+        return False
+    return "Abort message: 'GL errors!" in log
+
+
+def pytest_collection_modifyitems(items):
+    for item in items:
+        item.add_marker(pytest.mark.flaky(reruns=1, condition=partial(_guest_gl_crashed, item.name)))
 
 
 # Test boundaries and outcomes, for annotating the CI screen recording afterwards. Both are

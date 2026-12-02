@@ -8,6 +8,7 @@ dependencies = [
     "appium-python-client>=5.0.0",
     "pexpect>=4.9.0",
     "pytest>=9.0.3",
+    "pytest-rerunfailures>=16.7",
     "qemu-qmp>=0.0.3",
 ]
 
