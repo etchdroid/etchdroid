@@ -166,7 +166,7 @@ if (System.getProperty("etchdroid.isGPlayFlavor") == "true" || System.getenv("ET
     // The mapping UUID is always embedded; the upload needs SENTRY_AUTH_TOKEN (release lanes).
     @Suppress("UNCHECKED_CAST")
     extensions.getByName("sentry").withGroovyBuilder {
-        fun <T> GroovyBuilderScope.prop(name: String) = getProperty(name) as Property<T>
+        fun <T : Any> GroovyBuilderScope.prop(name: String) = getProperty(name) as Property<T>
         prop<String>("org").set("etchdroid")
         prop<String>("projectName").set("etchdroid")
         prop<Boolean>("autoUploadProguardMapping")
