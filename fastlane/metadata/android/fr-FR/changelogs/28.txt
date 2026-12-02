@@ -1,0 +1,7 @@
+Nouveau : envoyez vos retours depuis l'application.
+
+• Versions Play Store et GitHub : envoyez un retour depuis le menu, un écran d'erreur ou la fenêtre de reconnexion, avec capture d'écran et journaux de l'app si vous le souhaitez. Vous voyez d'abord tout ce qui est envoyé
+• La vérification n'échoue plus après la reprise d'une écriture
+• L'écriture démarre bien après avoir posé l'appareil à plat
+• Fini les erreurs « bloqué » répétées si une clé USB ne répond plus
+• Traduction en ourdou ajoutée

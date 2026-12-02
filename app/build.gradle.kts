@@ -29,8 +29,8 @@ android {
         applicationId = "eu.depau.etchdroid"
         minSdk = sdkMin
         targetSdk = sdkTarget
-        versionCode = 27
-        versionName = "2.2"
+        versionCode = 28
+        versionName = "2.3"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
             useSupportLibrary = true

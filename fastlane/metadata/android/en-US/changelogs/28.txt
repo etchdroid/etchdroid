@@ -1,0 +1,7 @@
+New: send feedback right from the app.
+
+• Play Store and GitHub versions: send feedback from the menu, an error screen or the reconnect dialog, optionally with a screenshot and app logs. You see everything that's sent first
+• Fixed verification failing after a write was resumed
+• Fixed the write sometimes not starting after laying the device flat
+• Fixed repeated "stuck" errors when a USB drive stops responding
+• Added Urdu translation

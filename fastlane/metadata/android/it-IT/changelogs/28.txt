@@ -1,0 +1,7 @@
+Novità: invia un feedback direttamente dall'app.
+
+• Versioni Play Store e GitHub: invia un feedback dal menu, da una schermata di errore o dalla finestra di ricollegamento, se vuoi con screenshot e log dell'app. Prima vedi tutto ciò che viene inviato
+• La verifica non fallisce più dopo la ripresa di una scrittura
+• La scrittura ora parte sempre dopo aver appoggiato il dispositivo
+• Niente più errori "bloccato" ripetuti quando un'unità USB smette di rispondere
+• Aggiunta la traduzione in urdu

@@ -1,0 +1,7 @@
+Novedad: envía comentarios desde la propia app.
+
+• Versiones de Play Store y GitHub: envía comentarios desde el menú, una pantalla de error o el diálogo de reconexión, con captura y registros de la app si quieres. Antes ves todo lo que se envía
+• Corregida la verificación fallida tras reanudar una escritura
+• La escritura ya no deja de iniciarse a veces tras poner el dispositivo en horizontal
+• Sin errores repetidos de "bloqueo" si una unidad USB no responde
+• Añadida la traducción al urdu

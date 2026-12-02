@@ -1,0 +1,7 @@
+Novidade: envie feedback direto do app.
+
+• Versões da Play Store e do GitHub: envie feedback pelo menu, por uma tela de erro ou pela caixa que pede para reconectar a unidade, com captura de tela e registros do app se quiser. Antes você vê tudo o que é enviado
+• A verificação não falha mais depois de retomar uma gravação
+• A gravação agora sempre começa depois de deitar o aparelho
+• Fim dos erros repetidos de "travado" quando um pendrive para de responder
+• Tradução para urdu adicionada

@@ -1,0 +1,7 @@
+Neu: Feedback direkt aus der App senden.
+
+• Play-Store- und GitHub-Version: Feedback über das Menü, einen Fehlerbildschirm oder den Dialog zum Neuverbinden senden, auf Wunsch mit Screenshot und App-Protokollen. Du siehst vorher alles, was gesendet wird
+• Überprüfung schlägt nach fortgesetztem Schreiben nicht mehr fehl
+• Schreiben startet nach dem Flachlegen des Geräts zuverlässig
+• Keine wiederholten „hängt"-Fehler mehr, wenn ein USB-Laufwerk nicht reagiert
+• Urdu-Übersetzung hinzugefügt

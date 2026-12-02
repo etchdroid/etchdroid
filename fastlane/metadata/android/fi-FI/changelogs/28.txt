@@ -1,0 +1,7 @@
+Uutta: lähetä palautetta suoraan sovelluksesta.
+
+• Play Kaupan ja GitHubin versiot: lähetä palautetta valikosta, virhenäkymästä tai uudelleenkytkentäikkunasta, halutessasi kuvakaappauksen ja lokien kanssa. Näet ensin kaiken, mitä lähetetään
+• Tarkistus ei enää epäonnistu jatketun kirjoituksen jälkeen
+• Kirjoitus alkaa nyt aina, kun laite on asetettu tasaiselle
+• Ei enää toistuvia "jumittui"-virheitä, kun USB-asema lakkaa vastaamasta
+• Lisätty urdunkielinen käännös
