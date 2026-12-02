@@ -255,6 +255,16 @@ class BlockDeviceOutputStream(
     }
 
     /**
+     * Returns the capacity of a buffer whose first byte is the first byte of the block
+     * [blockOffset]: [bufferBlocks] blocks, or less if the device ends sooner. Since the buffer
+     * always starts at a block boundary, the result is always a whole number of blocks.
+     */
+    private fun bufferCapacityAt(blockOffset: Long): Int = minOf(
+        blockDev.blockSize.toLong() * bufferBlocks,
+        mSizeBytes - blockOffset * blockDev.blockSize,
+    ).toInt()
+
+    /**
      * Sends the current buffer to the I/O thread for writing to the block device. It does not wait
      * for the write to complete or for the queue to be empty.
      */
@@ -266,11 +276,10 @@ class BlockDeviceOutputStream(
         // limit (partial-block path below). Reading oldBuffer after channel.send is a data race.
         val committedLength = oldBuffer.limit()
 
-        val newOffset = mCurrentOffset + committedLength
-        val capacity = minOf(
-            blockDev.blockSize.toLong() * bufferBlocks, mSizeBytes - newOffset
-        )
-        val newBuffer = ByteBuffer.allocate(capacity.toInt())
+        // The new buffer starts at the first block that was not fully committed, so it can hold the
+        // unfinished block copied below
+        val newBlockOffset = mCurrentBlockOffset + committedLength / blockDev.blockSize
+        val newBuffer = ByteBuffer.allocate(bufferCapacityAt(newBlockOffset))
 
         if (oldBuffer.limit() % blockDev.blockSize != 0) {
             // Copy the unfinished block to the new buffer, without changing the position in the old buffer
@@ -328,7 +337,14 @@ class BlockDeviceOutputStream(
 
         // Jump to the closest block
         mCurrentBlockOffset = newBlockOffset
-        mByteBuffer.clear()
+        // The buffer left by the flush may be smaller than one block (it was sized for a position
+        // close to the end of the device) or larger than the space left after the new position
+        val newCapacity = bufferCapacityAt(newBlockOffset)
+        if (mByteBuffer.capacity() == newCapacity) {
+            mByteBuffer.clear()
+        } else {
+            mByteBuffer = ByteBuffer.allocate(newCapacity)
+        }
         writtenOffset = newByteOffset
 
         if (newByteOffset % blockDev.blockSize != 0L) {
