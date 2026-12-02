@@ -39,7 +39,8 @@ case "$VM_GUEST_ARCH" in
         VM_ASSET_ARCH='x86_64'
         VM_QEMU_BIN="${VM_QEMU_BIN:-qemu-system-x86_64}"
         VM_MACHINE="${VM_MACHINE:-q35}"
-        VM_UEFI_NAMES=(edk2-x86_64-code.fd OVMF_CODE_4M.fd OVMF_CODE.fd)
+        # OVMF_CODE.4m.fd: Arch Linux.
+        VM_UEFI_NAMES=(edk2-x86_64-code.fd OVMF_CODE_4M.fd OVMF_CODE.4m.fd OVMF_CODE.fd)
         ;;
     *)
         echo "Unsupported VM_GUEST_ARCH: $VM_GUEST_ARCH (expected arm64 or x86_64)" >&2
