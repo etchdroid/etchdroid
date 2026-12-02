@@ -1,6 +1,6 @@
 [versions]
 activity-compose = "1.13.0"
-android-gradle-plugin = "9.2.1"
+android-gradle-plugin = "9.5.3"
 android-junit5 = "2.0.1"
 coil = "2.7.0"
 compose-bom = "2026.06.00"
