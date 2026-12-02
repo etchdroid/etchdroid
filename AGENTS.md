@@ -55,7 +55,7 @@ Agents should run Appium tests unless instructed otherwise.
 1. Prepare the VM files: `./appium-tests/scripts/prepare-vm.sh` (downloads ISO, extracts files, creates USB image in `.appium-vm/`).
 2. Run the VM (in a separate terminal): `./appium-tests/scripts/run-vm.sh` (shows GTK UI, serial console on stdio, ADB on 5556).
 3. Wait for the VM to boot: `./appium-tests/scripts/wait-vm-startup.sh`
-4. Build and install the app: `./gradlew installFossDebug`
+4. Build and install the app on the VM only: `ANDROID_SERIAL=localhost:5556 ./gradlew installFossDebug` (unpinned, Gradle installs on every connected device, real phones included). The Appium fixtures always pin the VM (`ADB_HOST`, default `localhost:5556`).
 5. Run the tests: `uv run pytest -sv` (inside `appium-tests/`)
 
 - Run only generic tests (excluding QEMU): `uv run pytest -m "not qemu" -sv`

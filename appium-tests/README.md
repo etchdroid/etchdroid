@@ -67,9 +67,9 @@ Make sure to have `qemu-system-x86_64` installed.
     
     We recommend running this script at least once before running the tests to ensure the VM is properly configured, even if the ADB connection is working already.
 
-4. **Build and install EtchDroid**:
+4. **Build and install EtchDroid** on the VM only (without `ANDROID_SERIAL`, Gradle installs on every connected device):
     ```bash
-    ./gradlew installFossDebug
+    ANDROID_SERIAL=localhost:5556 ./gradlew installFossDebug
     ```
 
 5. **Run the tests** from the `appium-tests/` directory:

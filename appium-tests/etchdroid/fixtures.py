@@ -25,6 +25,14 @@ from typing import Generator
 adb = f"{Config.ANDROID_HOME}/platform-tools/adb"
 
 
+def appium_options() -> UiAutomator2Options:
+    options = UiAutomator2Options()
+    options.udid = Config.ADB_UDID
+    options.app_package = package_name
+    options.app_activity = ".ui.MainActivity"
+    return options
+
+
 @pytest.fixture(scope="session", autouse=True)
 def appium_service():
     if not os.path.exists(Config.ANDROID_HOME):
@@ -53,9 +61,7 @@ def appium_service():
 @pytest.fixture(scope="function")
 def driver(appium_service, request) -> Generator[appium.webdriver.Remote, None, None]:
     print(f"\n[DEBUG] Starting driver fixture for {request.node.name}")
-    options = UiAutomator2Options()
-    options.app_package = package_name
-    options.app_activity = ".ui.MainActivity"
+    options = appium_options()
     client_config = AppiumClientConfig(remote_server_addr=f"http://{Config.APPIUM_HOST}:{Config.APPIUM_PORT}")
     print("[DEBUG] Connecting to Appium...")
     _driver = appium.webdriver.Remote(
@@ -193,9 +199,7 @@ def usb_write_speed_mbps(appium_service) -> float:
     # without it at collection time.
     from etchdroid import actions as app
 
-    options = UiAutomator2Options()
-    options.app_package = package_name
-    options.app_activity = ".ui.MainActivity"
+    options = appium_options()
     client_config = AppiumClientConfig(remote_server_addr=f"http://{Config.APPIUM_HOST}:{Config.APPIUM_PORT}")
     print("\n[speedtest] Measuring USB write speed...")
     _driver = appium.webdriver.Remote(options=options, client_config=client_config)

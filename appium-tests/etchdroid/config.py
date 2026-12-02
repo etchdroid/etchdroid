@@ -6,6 +6,11 @@ class Config:
     APPIUM_HOST = os.environ.get("APPIUM_HOST", "127.0.0.1")
     APPIUM_PORT = os.environ.get("APPIUM_PORT", "14723")
 
+    # The VM's adb serial, the same variable scripts/wait-vm-startup.sh uses. Every Appium
+    # session is pinned to it: unpinned, Appium picks the first device adb lists, which may be
+    # a real phone the tests would then wipe and write to.
+    ADB_UDID = os.environ.get("ADB_HOST", "localhost:5556")
+
     QEMU_QMP_PATH = os.environ.get("QEMU_QMP_PATH", "/tmp/qmp.sock")
     QEMU_MONITOR_PATH = os.environ.get("QEMU_MONITOR_PATH", "/tmp/qemu-monitor.sock")
 
