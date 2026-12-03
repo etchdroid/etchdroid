@@ -1,6 +1,5 @@
-Yeni: geri bildirimi doğrudan uygulamadan gönderin.
-
 • Play Store ve GitHub sürümleri: menüden, bir hata ekranından veya yeniden bağlama penceresinden, isterseniz ekran görüntüsü ve günlüklerle geri bildirim gönderin. Gönderilecek her şeyi önce görürsünüz
+• Raspberry Pi Pico gibi kartlara UF2 yazılımı yükleyin
 • Yazma işlemine devam edildikten sonra doğrulamanın başarısız olması düzeltildi
 • Cihaz düz konunca yazmanın bazen başlamaması düzeltildi
 • USB sürücü yanıt vermediğinde tekrarlanan "takıldı" hataları düzeltildi

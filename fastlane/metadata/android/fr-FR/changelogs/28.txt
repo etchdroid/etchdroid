@@ -1,6 +1,5 @@
-Nouveau : envoyez vos retours depuis l'application.
-
-• Versions Play Store et GitHub : envoyez un retour depuis le menu, un écran d'erreur ou la fenêtre de reconnexion, avec capture d'écran et journaux de l'app si vous le souhaitez. Vous voyez d'abord tout ce qui est envoyé
+• Versions Play Store et GitHub : envoyez un retour depuis le menu, un écran d'erreur ou la fenêtre de reconnexion, avec capture d'écran et journaux si vous le souhaitez. Vous voyez d'abord tout ce qui part
+• Flashez un firmware UF2 sur des cartes comme le Raspberry Pi Pico
 • La vérification n'échoue plus après la reprise d'une écriture
 • L'écriture démarre bien après avoir posé l'appareil à plat
 • Fini les erreurs « bloqué » répétées si une clé USB ne répond plus
