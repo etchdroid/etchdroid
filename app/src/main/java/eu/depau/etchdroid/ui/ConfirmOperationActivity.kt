@@ -36,6 +36,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowForward
 import androidx.compose.material.icons.twotone.ArrowDownward
 import androidx.compose.material.icons.twotone.Check
+import androidx.compose.material.icons.twotone.DeveloperBoard
 import androidx.compose.material.icons.twotone.Warning
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -79,6 +80,7 @@ import androidx.constraintlayout.compose.ConstraintLayout
 import androidx.constraintlayout.compose.Dimension
 import androidx.constraintlayout.compose.atLeastWrapContent
 import androidx.core.net.toUri
+import androidx.lifecycle.lifecycleScope
 import com.airbnb.lottie.LottieProperty
 import com.airbnb.lottie.compose.LottieAnimation
 import com.airbnb.lottie.compose.LottieCompositionSpec
@@ -110,6 +112,9 @@ import eu.depau.etchdroid.utils.ktexts.startForegroundServiceCompat
 import eu.depau.etchdroid.utils.ktexts.toHRSize
 import eu.depau.etchdroid.utils.ktexts.toast
 import eu.depau.etchdroid.utils.ktexts.usbDevice
+import eu.depau.etchdroid.utils.isUf2
+import eu.depau.etchdroid.utils.isUf2Bootloader
+import kotlinx.coroutines.launch
 import kotlin.random.Random
 
 private const val TAG = "ConfirmOperationActivit"
@@ -254,6 +259,7 @@ class ConfirmOperationActivity : ActivityBase() {
                 return
             }
         mViewModel.init(openedImage, selectedDevice)
+        lifecycleScope.launch { mViewModel.setUf2(openedImage.isUf2(this@ConfirmOperationActivity)) }
 
         val imageFileName = openedImage.getFileName(this) ?: "unknown"
         Telemetry.addBreadcrumb {
@@ -655,13 +661,27 @@ fun ConfirmationView(
             }
         },
         warningCard = {
+            val (title, message) = when {
+                !uiState.isUf2 -> R.string.be_careful to R.string.writing_the_image_will_erase
+                uiState.selectedDevice?.isUf2Bootloader == true ->
+                    R.string.firmware_for_this_board to R.string.firmware_for_this_board_description
+
+                else -> R.string.not_a_bootloader to R.string.not_a_bootloader_description
+            }
+            val isWarning = title != R.string.firmware_for_this_board
+            val containerColor =
+                if (isWarning) MaterialTheme.colorScheme.errorContainer
+                else MaterialTheme.colorScheme.secondaryContainer
+            val contentColor =
+                if (isWarning) MaterialTheme.colorScheme.onErrorContainer
+                else MaterialTheme.colorScheme.onSecondaryContainer
             Card(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(16.dp),
                 colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.errorContainer,
-                    contentColor = MaterialTheme.colorScheme.onErrorContainer
+                    containerColor = containerColor,
+                    contentColor = contentColor
                 )
             ) {
                 Row(
@@ -673,20 +693,20 @@ fun ConfirmationView(
                 ) {
                     Icon(
                         modifier = Modifier.size(48.dp),
-                        imageVector = Icons.TwoTone.Warning,
+                        imageVector =
+                            if (isWarning) Icons.TwoTone.Warning else Icons.TwoTone.DeveloperBoard,
                         contentDescription = null
                     )
                     Column {
                         Text(
-                            text = stringResource(R.string.be_careful),
+                            text = stringResource(title),
                             style = MaterialTheme.typography.labelLarge,
-                            color = MaterialTheme.colorScheme.onErrorContainer
+                            color = contentColor
                         )
                         Text(
-                            text = stringResource(
-                                R.string.writing_the_image_will_erase
-                            ), style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.onErrorContainer
+                            text = stringResource(message),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = contentColor
                         )
                     }
                 }
@@ -703,7 +723,15 @@ fun ConfirmationView(
                 onClick = onConfirm,
                 enabled = uiState.selectedDevice != null && uiState.hasUsbPermission
             ) {
-                Text(text = stringResource(R.string.write_image))
+                Text(
+                    text = stringResource(
+                        when {
+                            !uiState.isUf2 -> R.string.write_image
+                            uiState.selectedDevice?.isUf2Bootloader == true -> R.string.flash_firmware
+                            else -> R.string.write_anyway
+                        }
+                    )
+                )
             }
         }
     )

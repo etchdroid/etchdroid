@@ -172,6 +172,8 @@ data class ConfirmOperationActivityState(
     val openedImage: Uri? = null,
     val selectedDevice: UsbMassStorageDeviceDescriptor? = null,
     val hasUsbPermission: Boolean = false,
+    /** Whether [openedImage] is UF2 microcontroller firmware. */
+    val isUf2: Boolean = false,
 ) : IThemeState {
     companion object {
         val Empty: ConfirmOperationActivityState
@@ -208,6 +210,12 @@ class ConfirmOperationActivityViewModel : ViewModel(), SettingChangeListener,
     fun setPermission(permission: Boolean) {
         _state.update {
             it.copy(hasUsbPermission = permission)
+        }
+    }
+
+    fun setUf2(isUf2: Boolean) {
+        _state.update {
+            it.copy(isUf2 = isUf2)
         }
     }
 }

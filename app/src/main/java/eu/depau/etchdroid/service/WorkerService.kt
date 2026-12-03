@@ -6,6 +6,7 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.Intent
 import android.content.IntentFilter
+import android.hardware.usb.UsbManager
 import android.net.Uri
 import android.os.Build
 import android.os.PowerManager
@@ -32,6 +33,7 @@ import eu.depau.etchdroid.service.WorkerServiceFlowImpl.writeImage
 import eu.depau.etchdroid.ui.ProgressActivity
 import eu.depau.etchdroid.utils.TimeoutExpiredException
 import eu.depau.etchdroid.utils.broadcastReceiver
+import eu.depau.etchdroid.utils.exception.FirmwareNotAcceptedException
 import eu.depau.etchdroid.utils.exception.InitException
 import eu.depau.etchdroid.utils.exception.MissingDeviceException
 import eu.depau.etchdroid.utils.exception.NoMediumException
@@ -44,6 +46,7 @@ import eu.depau.etchdroid.utils.exception.UsbDriveTooLargeException
 import eu.depau.etchdroid.utils.exception.VerificationFailedException
 import eu.depau.etchdroid.utils.exception.base.EtchDroidException
 import eu.depau.etchdroid.utils.exception.base.FatalException
+import eu.depau.etchdroid.utils.isUf2
 import eu.depau.etchdroid.utils.ktexts.broadcastLocally
 import eu.depau.etchdroid.utils.ktexts.broadcastLocallySync
 import eu.depau.etchdroid.utils.ktexts.getDisplayName
@@ -86,6 +89,9 @@ private const val PROGRESS_UPDATE_INTERVAL = 1000L
 const val BUFFER_BLOCKS = 4096L
 const val QUEUE_SIZE = 2
 const val IO_TIMEOUT = 10 * 1000L
+
+/** How long a UF2 bootloader gets to restart after the firmware is written. It takes ~1 s. */
+private const val BOOTLOADER_RESTART_TIMEOUT = 10 * 1000L
 
 class WorkerService : LifecycleService() {
     private var mLoggedNotificationWarning = false
@@ -489,31 +495,44 @@ class WorkerService : LifecycleService() {
                     Telemetry.info("Skipping write, only verifying image on USB drive", "worker")
                 }
 
-                // Verify written image
-                try {
-                    rawSourceStream = contentResolver.openInputStream(mSourceUri)!!
-                } catch (e: Exception) {
-                    Log.e(TAG, "Failed to open image file", e)
-                    throw OpenFileException("Failed to open image file", e)
+                if (mSourceUri.isUf2(this@WorkerService)) {
+                    // A UF2 bootloader doesn't keep what's written, so there's nothing to verify.
+                    // Once it has every block for its chip it restarts into the new firmware,
+                    // which drops it off the bus; if it stays, it ignored the file (a UF2 for
+                    // another chip, or a drive that isn't a bootloader at all).
+                    getProgressUpdateIntent(
+                        mSourceUri, mDestDevice, mJobId, 0f, imageSize, imageSize
+                    ).broadcastLocallySync(this@WorkerService)
+                    Telemetry.info("Waiting for the board to restart", "worker")
+                    if (!waitForDetach(mDestDevice.usbDevice.deviceName))
+                        throw FirmwareNotAcceptedException()
+                } else {
+                    // Verify written image
+                    try {
+                        rawSourceStream = contentResolver.openInputStream(mSourceUri)!!
+                    } catch (e: Exception) {
+                        Log.e(TAG, "Failed to open image file", e)
+                        throw OpenFileException("Failed to open image file", e)
+                    }
+
+                    // Always verify the whole image, not just the part that was written
+                    currentOffset = 0
+                    mLast10Speeds.clear()
+
+                    Telemetry.info("Verifying image on USB drive", "worker")
+
+                    verifyImage(
+                        rawSourceStream,
+                        blockDev,
+                        imageSize,
+                        bufferSize,
+                        { currentOffset = it },
+                        coroScope,
+                        ::sendProgressUpdate,
+                        { mVerificationCancelled },
+                        ::ensureWakelock
+                    )
                 }
-
-                // Always verify the whole image, not just the part that was written
-                currentOffset = 0
-                mLast10Speeds.clear()
-
-                Telemetry.info("Verifying image on USB drive", "worker")
-
-                verifyImage(
-                    rawSourceStream,
-                    blockDev,
-                    imageSize,
-                    bufferSize,
-                    { currentOffset = it },
-                    coroScope,
-                    ::sendProgressUpdate,
-                    { mVerificationCancelled },
-                    ::ensureWakelock
-                )
 
                 getFinishedIntent(mSourceUri, mDestDevice, imageSize).broadcastLocallySync(
                     this@WorkerService
@@ -573,6 +592,15 @@ class WorkerService : LifecycleService() {
         }
 
         return START_NOT_STICKY
+    }
+
+    /** Whether the USB device [deviceName] left the bus within [BOOTLOADER_RESTART_TIMEOUT]. */
+    private suspend fun waitForDetach(deviceName: String): Boolean {
+        val usbManager = getSystemService(USB_SERVICE) as UsbManager
+        return withTimeoutOrNull(BOOTLOADER_RESTART_TIMEOUT) {
+            while (deviceName in usbManager.deviceList) delay(200)
+            true
+        } ?: false
     }
 
     private var mLastProgressUpdate = -1L
