@@ -178,4 +178,6 @@
     <string name="firmware_flashed" comment="Title of the success page after a microcontroller firmware file (UF2) has been written">Firmware flashed!</string>
     <string name="the_board_restarted" comment="Success page, under the title, after a microcontroller firmware file (UF2) has been written">The board restarted with the new firmware.</string>
     <string name="firmware_not_accepted" comment="Error message when a microcontroller board didn't restart after its firmware (UF2) was written. RP2040 and RP2350 are chip names, don't translate them">The board didn\'t restart after the firmware was written, so it probably didn\'t accept it. Make sure the UF2 file is for this board, for example RP2040 or RP2350.</string>
+    <string name="rp2_boards_in_bootsel_mode" comment="Device type. RP2040 and RP2350 are microcontroller chip names and BOOTSEL is the name of a button and of the mode it starts: don't translate them">Raspberry Pi Pico and other RP2040/RP2350 boards, in BOOTSEL mode</string>
+    <string name="uf2_firmware_for_rp2_boards" comment="Disk image type. UF2 is a firmware file format, RP2040 and RP2350 are microcontroller chip names and MicroPython is a program name: don't translate them">UF2 firmware for RP2040/RP2350 boards, such as MicroPython</string>
 </resources>

@@ -990,6 +990,12 @@ fun WhatCanIWriteBottomSheet(onDismissRequest: () -> Unit, darkTheme: Boolean = 
             }
             item {
                 ItemSupportEntry(
+                    stringResource(R.string.rp2_boards_in_bootsel_mode),
+                    SupportStatus.SUPPORTED, darkTheme
+                )
+            }
+            item {
+                ItemSupportEntry(
                     description = stringResource(R.string.usb_hard_drives_ssds_some_might_work),
                     SupportStatus.MAYBE_SUPPORTED, darkTheme
                 )
@@ -1075,6 +1081,12 @@ fun WhatCanIWriteBottomSheet(onDismissRequest: () -> Unit, darkTheme: Boolean = 
             item {
                 ItemSupportEntry(
                     description = stringResource(R.string.raspberry_pi_sd_card_images_unzip_first),
+                    SupportStatus.SUPPORTED, darkTheme
+                )
+            }
+            item {
+                ItemSupportEntry(
+                    description = stringResource(R.string.uf2_firmware_for_rp2_boards),
                     SupportStatus.SUPPORTED, darkTheme
                 )
             }
