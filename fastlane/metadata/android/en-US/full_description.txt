@@ -5,6 +5,7 @@ Use it to make a bootable operating system USB drive when your laptop is dead.
 
 ✅ USB flash drives
 ✅ USB SD card adapters
+✅ Raspberry Pi Pico and other RP2040/RP2350 boards, in BOOTSEL mode
 ❌ USB hard drives / SSDs
 ❌ USB docks and hubs
 ❌ Internal SD card slot
@@ -16,6 +17,7 @@ Use it to make a bootable operating system USB drive when your laptop is dead.
 
 ✅ Modern GNU/Linux operating system images, including Arch Linux, Ubuntu, Debian, Fedora, pop!_OS, Linux Mint, FreeBSD, BlissOS and many more
 ✅ Raspberry PI SD card images (but you must unzip them first!)
+✅ UF2 firmware for RP2040/RP2350 boards, such as MicroPython
 ❌ Official Microsoft Windows ISOs
 ⚠️ Community-built Windows images, made for EtchDroid (be careful: they may contain viruses!)
 ❌ Apple DMG disk images
