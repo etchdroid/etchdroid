@@ -138,4 +138,16 @@
     <string name="learn_more" comment="Displayed in the main app screen on first launch as a snackbar action button. It should be short and concise.">了解更多</string>
     <string name="send_anonymous_data" comment="Displayed in the main app menu; controls whether the app sends anonymous telemetry info.">发送匿名信息</string>
     <string name="very_large_drives_2tb" comment="Device type">非常大的驱动器（≥ 2 TB）</string>
+    <string name="no_file_picker" comment="Toast shown when the device has no app to pick a file">这个设备上找不到文件管理器。安装一个文件管理器然后再试试。</string>
+    <string name="usb_permission_request_failed" comment="Displayed in a toast when Android refuses to show the USB permission prompt">Android 拒绝了 USB 访问请求。如果 EtchDroid 在第二空间、系统分身或双开应用中运行，试试从主空间运行它。</string>
+    <string name="no_medium_in_usb_drive" comment="Error message">USB 盘里没有找到存储介质。如果是读卡器，确认内存卡已插入。</string>
+    <string name="send_feedback" comment="Title of the feedback form, and the menu item and buttons that open it">发送反馈</string>
+    <string name="feedback_intro" comment="Feedback form, under the title, when opened from the menu">给我们反馈和建议。</string>
+    <string name="feedback_message_label" comment="Feedback form: label of the message field">发生了什么事情？</string>
+    <string name="feedback_email_label" comment="Feedback form: label of the email field">电子邮件（可选）</string>
+    <string name="feedback_email_supporting" comment="Feedback form: hint under the email field">只有当你想回复的时候</string>
+    <string name="feedback_attach" comment="Feedback form: heading of the list of optional attachments">附件</string>
+    <string name="feedback_screenshot" comment="Feedback form: attachment switch title">截图</string>
+    <string name="feedback_screenshot_description" comment="Feedback form: under the screenshot switch">你正在观看的屏幕上</string>
+    <string name="feedback_logs" comment="Feedback form: attachment switch title; the app's technical log">应用日志</string>
 </resources>

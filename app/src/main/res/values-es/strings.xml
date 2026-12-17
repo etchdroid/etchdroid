@@ -138,4 +138,48 @@
     <string name="no_file_picker" comment="Toast shown when the device has no app to pick a file">No se encontró ninguna aplicación para seleccionar archivos en este dispositivo. Instale un administrador de archivos e inténtelo de nuevo.</string>
     <string name="usb_permission_request_failed" comment="Displayed in a toast when Android refuses to show the USB permission prompt">Android rechazó la solicitud de acceso USB. Si EtchDroid se está ejecutando en un perfil de trabajo, un segundo espacio o como una aplicación dual, intente ejecutarlo desde el perfil principal.</string>
     <string name="no_medium_in_usb_drive" comment="Error message">No se ha detectado ningún medio de almacenamiento en la unidad USB. Si se trata de un lector de tarjetas, asegúrese de que haya una tarjeta de memoria insertada.</string>
+    <string name="send_feedback" comment="Title of the feedback form, and the menu item and buttons that open it">Enviar comentarios</string>
+    <string name="feedback_turn_on_telemetry" comment="Shown under the greyed-out &quot;Send feedback&quot; menu item when telemetry is off">Activar telemetría a usar</string>
+    <string name="feedback_intro" comment="Feedback form, under the title, when opened from the menu">Cuéntanos qué salió mal o qué se podría mejorar.</string>
+    <string name="feedback_intro_error" comment="Feedback form, under the title, when opened from an error">Cuéntenos qué estaba haciendo. El error y los pasos que lo provocaron se adjuntan.</string>
+    <string name="feedback_error_attached" comment="Feedback form: small chip telling the user the error is sent along">Se adjuntaron detalles del error</string>
+    <string name="feedback_message_label" comment="Feedback form: label of the message field">¿Qué ha ocurrido?</string>
+    <string name="feedback_email_label" comment="Feedback form: label of the email field">Correo-e (opcional)</string>
+    <string name="feedback_email_supporting" comment="Feedback form: hint under the email field">Solo si le gustaría una respuesta</string>
+    <string name="feedback_attach" comment="Feedback form: heading of the list of optional attachments">Adjuntar</string>
+    <string name="feedback_screenshot" comment="Feedback form: attachment switch title">Captura de pantalla</string>
+    <string name="feedback_screenshot_description" comment="Feedback form: under the screenshot switch">De la pantalla estaba en</string>
+    <string name="feedback_logs" comment="Feedback form: attachment switch title; the app's technical log">Apl bitácoras</string>
+    <string name="feedback_logs_description" comment="Feedback form: under the app logs switch. %1$s is a size, like &quot;214 KB&quot;">Últimos 30 minutos · %1$s</string>
+    <string name="feedback_whats_sent" comment="Feedback form: button that shows everything that will be sent">¿Qué envió?</string>
+    <string name="send" comment="Feedback form: button that sends the feedback">Enviar</string>
+    <string name="feedback_sent" comment="Toast shown after the feedback is sent">¡Gracias! Sus comentarios fueron enviados.</string>
+    <string name="feedback_whats_sent_title" comment="Title of the screen listing everything that's sent with the feedback">Lo que envié</string>
+    <string name="feedback_whats_sent_intro" comment="Introduction of the screen listing everything that's sent with the feedback">Tu mensaje y correo-e se envían a los desarrolladores de EtchDroid junto con la información que aparece a continuación. Sentry, el servicio que los recibe, también añade detalles técnicos estándar sobre tu dispositivo.</string>
+    <string name="feedback_device" comment="Section heading in the &quot;What's sent&quot; screen: the phone model and Android version">Dispositivo</string>
+    <string name="feedback_app" comment="Section heading in the &quot;What's sent&quot; screen: the app version">Apl</string>
+    <string name="feedback_this_write" comment="Section heading in the &quot;What's sent&quot; screen: the image file and USB drive being written">Esto escribe</string>
+    <string name="feedback_recent_steps" comment="Section heading in the &quot;What's sent&quot; screen: a list of the latest things the app did">Pasos recientes</string>
+    <string name="feedback_view_all" comment="Button in the &quot;What's sent&quot; screen that shows all log lines">Ver todo</string>
+    <plurals name="feedback_log_lines" comment="In the &quot;What's sent&quot; screen, under the log preview">
+        <item quantity="one">%d línea</item>
+        <item quantity="many">muchas más de %d líneas</item>
+        <item quantity="other">%d líneas</item>
+    </plurals>
+    <string name="close" comment="Content description of the close button of a full-screen dialog">Cerrar</string>
+    <string name="feedback_fatal_suggestion" comment="Displayed in the fatal error screen, instead of asking to report the issue on GitHub, when feedback can be sent">Si puede, envíenos comentarios con los pasos que aporte este error.</string>
+    <string name="feedback_something_wrong" comment="Small button in the &quot;reconnect the USB drive&quot; dialog">¿Algo incorrecto? Envíe comentarios</string>
+    <string name="firmware_for_this_board" comment="Title of the card on the confirmation screen when a microcontroller firmware file (UF2) is about to be written to a board in bootloader mode">Firmware para esta placa</string>
+    <string name="firmware_for_this_board_description" comment="Message of the card on the confirmation screen when a microcontroller firmware file (UF2) is about to be written to a board in bootloader mode">La placa reinicia con el firmware nuevo tan pronto como sea escrito. Esto tomara unos pocos segundos.</string>
+    <string name="not_a_bootloader" comment="Title of the warning card on the confirmation screen when a microcontroller firmware file (UF2) is about to be written to a drive that isn't a microcontroller board in bootloader mode">Esta unidad no es una plana en modo cargador de arranque</string>
+    <string name="flash_firmware" comment="Confirmation button when a microcontroller firmware file (UF2) is about to be written to a board in bootloader mode">Flash firmware</string>
+    <string name="write_anyway" comment="Confirmation button when a microcontroller firmware file (UF2) is about to be written to a drive that isn't a board in bootloader mode">Escribir de todos modos</string>
+    <string name="flashing_firmware" comment="Title of the progress page while a microcontroller firmware file (UF2) is being written">Flashear firmware</string>
+    <string name="waiting_for_the_board_to_restart" comment="Progress page, after a microcontroller firmware file (UF2) has been written, while the app waits for the board to restart">Esperando a que la placa se reinicie…</string>
+    <string name="firmware_flashed" comment="Title of the success page after a microcontroller firmware file (UF2) has been written">¡Firmware flasheado!</string>
+    <string name="the_board_restarted" comment="Success page, under the title, after a microcontroller firmware file (UF2) has been written">La placa se reinició con el nuevo firmware.</string>
+    <string name="firmware_not_accepted" comment="Error message when a microcontroller board didn't restart after its firmware (UF2) was written. RP2040 and RP2350 are chip names, don't translate them">La placa no se reinició tras escribir el firmware, por lo que probablemente no lo aceptó. Asegúrese de que el archivo UF2 sea para esta placa, por ejemplo, RP2040 o RP2350.</string>
+    <string name="rp2_boards_in_bootsel_mode" comment="Device type. RP2040 and RP2350 are microcontroller chip names and BOOTSEL is the name of a button and of the mode it starts: don't translate them">Raspberry Pi Pico y otras placas RP2040/RP2350, en modo BOOTSEL</string>
+    <string name="uf2_firmware_for_rp2_boards" comment="Disk image type. UF2 is a firmware file format, RP2040 and RP2350 are microcontroller chip names and MicroPython is a program name: don't translate them">Firmware UF2 para placas RP2040/RP2350, como MicroPython</string>
+    <string name="not_a_bootloader_description" comment="Message of the warning card on the confirmation screen when a microcontroller firmware file (UF2) is about to be written to a drive that isn't a microcontroller board in bootloader mode. BOOTSEL is the name of a button on the board: don't translate it">Los archivos UF2 son el firmware para placas como la Raspberry Pi Pico. Mantén pulsado BOOTSEL mientras conectas la placa y, a continuación, selecciónala. Escribir aquí solo borra esta unidad.</string>
 </resources>

@@ -5,6 +5,7 @@ EtchDroidはUSBドライブへのイメージ書き込みを支援するオー�
 
 ✅USBフラッシュドライブ
 ✅USB SDカードアダプタ
+✅ Raspberry Pi Pico と それ以外の、BOOTSEL 時のRP2040/RP2350 ボード 
 ❌USB ハードドライブ / SSD
 ❌USBドックとハブ
 ❌内蔵SDカードスロット
@@ -16,6 +17,7 @@ EtchDroidはUSBドライブへのイメージ書き込みを支援するオー�
 
 ✅ Arch Linux、Ubuntu、Debian、Fedora、pop!_OS、Linux Mint、FreeBSD、BlissOS など、最新の GNU/Linux OSのイメージ。
 ✅ Raspberry PI用SDカードイメージ (ただし、最初に解凍する必要があります!)
+✅ MicroPythonなどの、RP2040/RP2350 ボード向けUF2 ファームウェア
 ❌公式のMicrosoft Windows ISO
 ⚠EtchDroid向けに作成されたコミュニティ製Windowsイメージ（注意：ウイルスが含まれている可能性があります！）。
 ❌Apple DMGディスクイメージ

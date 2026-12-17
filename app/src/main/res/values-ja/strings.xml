@@ -136,4 +136,47 @@
     <string name="no_file_picker" comment="Toast shown when the device has no app to pick a file">ファイル選択アプリがこのデバイスでは見つかりません。選択アプリをインストールしてから再度お試し下さい。</string>
     <string name="usb_permission_request_failed" comment="Displayed in a toast when Android refuses to show the USB permission prompt">USBアクセスをAndroidが要求しませんでした。EtchDroidが仕事用プロファイル、セカンドスペースやデュアルアプリとして実行されている場合には、メインのプロファイルから実行してみてください。</string>
     <string name="no_medium_in_usb_drive" comment="Error message">メディアがUSBドライブ内に見当たりません。カードリーダーの場合、メモリーカードが挿入されているのを確認してください。</string>
+    <string name="send_feedback" comment="Title of the feedback form, and the menu item and buttons that open it">フィードバックを送信</string>
+    <string name="feedback_turn_on_telemetry" comment="Shown under the greyed-out &quot;Send feedback&quot; menu item when telemetry is off">利用するにはテレメトリを有効にします</string>
+    <string name="feedback_intro" comment="Feedback form, under the title, when opened from the menu">何が上手く行かなかったか、あるいはどのような点が改善できるかを聞かせてください。</string>
+    <string name="feedback_intro_error" comment="Feedback form, under the title, when opened from an error">発生時の状況を教えてください。当該エラーの内容・それに至るまでの手順を添付します。</string>
+    <string name="feedback_error_attached" comment="Feedback form: small chip telling the user the error is sent along">エラー詳細が添付されました</string>
+    <string name="feedback_message_label" comment="Feedback form: label of the message field">何がおきましたか？</string>
+    <string name="feedback_email_label" comment="Feedback form: label of the email field">電子メール (任意)</string>
+    <string name="feedback_email_supporting" comment="Feedback form: hint under the email field">返信を希望する場合のみ</string>
+    <string name="feedback_attach" comment="Feedback form: heading of the list of optional attachments">添付</string>
+    <string name="feedback_screenshot" comment="Feedback form: attachment switch title">スクリーンショット</string>
+    <string name="feedback_screenshot_description" comment="Feedback form: under the screenshot switch">閲覧していた画面のうち</string>
+    <string name="feedback_logs" comment="Feedback form: attachment switch title; the app's technical log">アプリのログ</string>
+    <string name="feedback_logs_description" comment="Feedback form: under the app logs switch. %1$s is a size, like &quot;214 KB&quot;">過去 30 分間 · %1$s</string>
+    <string name="feedback_whats_sent" comment="Feedback form: button that shows everything that will be sent">何が送信されましたか？</string>
+    <string name="send" comment="Feedback form: button that sends the feedback">送信</string>
+    <string name="feedback_sent" comment="Toast shown after the feedback is sent">ご協力に感謝します！フィードバックが送信されました。</string>
+    <string name="feedback_whats_sent_title" comment="Title of the screen listing everything that's sent with the feedback">送信内容</string>
+    <string name="feedback_whats_sent_intro" comment="Introduction of the screen listing everything that's sent with the feedback">ご送付頂いたメッセージ・電子メールは以下の内容とともにEtchDroidの開発チームに送信されます。これらを受信するサービス、Sentryが、利用デバイスに関する標準的な技術情報も付加します。</string>
+    <string name="feedback_device" comment="Section heading in the &quot;What's sent&quot; screen: the phone model and Android version">デバイス</string>
+    <string name="feedback_app" comment="Section heading in the &quot;What's sent&quot; screen: the app version">アプリ</string>
+    <string name="feedback_this_write" comment="Section heading in the &quot;What's sent&quot; screen: the image file and USB drive being written">この文章</string>
+    <string name="feedback_recent_steps" comment="Section heading in the &quot;What's sent&quot; screen: a list of the latest things the app did">最近の取り組み</string>
+    <string name="feedback_view_all" comment="Button in the &quot;What's sent&quot; screen that shows all log lines">全てを表示</string>
+    <plurals name="feedback_log_lines" comment="In the &quot;What's sent&quot; screen, under the log preview">
+        <item quantity="one">%d line</item>
+        <item quantity="other">%d 行</item>
+    </plurals>
+    <string name="close" comment="Content description of the close button of a full-screen dialog">閉じる</string>
+    <string name="feedback_fatal_suggestion" comment="Displayed in the fatal error screen, instead of asking to report the issue on GitHub, when feedback can be sent">可能なら、フィードバックをこのエラー発生までの手順を明記してお寄せください。</string>
+    <string name="feedback_something_wrong" comment="Small button in the &quot;reconnect the USB drive&quot; dialog">問題がありましたか？ フィードバックをお寄せください</string>
+    <string name="firmware_for_this_board" comment="Title of the card on the confirmation screen when a microcontroller firmware file (UF2) is about to be written to a board in bootloader mode">このボード向けのファームウェア</string>
+    <string name="firmware_for_this_board_description" comment="Message of the card on the confirmation screen when a microcontroller firmware file (UF2) is about to be written to a board in bootloader mode">新たなファームウェアの書き込みが完了するとボードは直ちに再起動します。これには数秒かかります。</string>
+    <string name="not_a_bootloader" comment="Title of the warning card on the confirmation screen when a microcontroller firmware file (UF2) is about to be written to a drive that isn't a microcontroller board in bootloader mode">このドライブはブートローダーモードのボードではありません</string>
+    <string name="not_a_bootloader_description" comment="Message of the warning card on the confirmation screen when a microcontroller firmware file (UF2) is about to be written to a drive that isn't a microcontroller board in bootloader mode. BOOTSEL is the name of a button on the board: don't translate it">UF2ファイルはRaspberry Pi Picoなどのボード用のファームウェアです。ボードの接続時にBOOTSELボタンを押し続けた後、ボードを選択してください。ここに書き込むとこのドライブの内容のみが消去されます。</string>
+    <string name="flash_firmware" comment="Confirmation button when a microcontroller firmware file (UF2) is about to be written to a board in bootloader mode">ファームウェアを書き込む</string>
+    <string name="write_anyway" comment="Confirmation button when a microcontroller firmware file (UF2) is about to be written to a drive that isn't a board in bootloader mode">とにかく書く</string>
+    <string name="flashing_firmware" comment="Title of the progress page while a microcontroller firmware file (UF2) is being written">ファームウェアを書き込み中</string>
+    <string name="waiting_for_the_board_to_restart" comment="Progress page, after a microcontroller firmware file (UF2) has been written, while the app waits for the board to restart">ボードの再起動を待っています…</string>
+    <string name="firmware_flashed" comment="Title of the success page after a microcontroller firmware file (UF2) has been written">ファームウェアの書込終了!</string>
+    <string name="the_board_restarted" comment="Success page, under the title, after a microcontroller firmware file (UF2) has been written">ボードが新たなファームウェアで再起動しました。</string>
+    <string name="firmware_not_accepted" comment="Error message when a microcontroller board didn't restart after its firmware (UF2) was written. RP2040 and RP2350 are chip names, don't translate them">ファームウェア書き込み後にボードが再起動しなかったため、書き込みがおそらく正常に完了しなかったと思われます。UF2ファイルがこのボード、例えば RP2040 や RP2350用のものかどうかを必ず確認してください。</string>
+    <string name="rp2_boards_in_bootsel_mode" comment="Device type. RP2040 and RP2350 are microcontroller chip names and BOOTSEL is the name of a button and of the mode it starts: don't translate them">Raspberry Pi Pico・その他の RP2040/RP2350 搭載ボード、BOOTSELモード時</string>
+    <string name="uf2_firmware_for_rp2_boards" comment="Disk image type. UF2 is a firmware file format, RP2040 and RP2350 are microcontroller chip names and MicroPython is a program name: don't translate them">MicroPython等、RP2040/RP2350ボード用のUF2ファームウェア</string>
 </resources>

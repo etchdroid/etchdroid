@@ -5,6 +5,7 @@ EtchDroid es una aplicación de código abierto que te ayuda a escribir imágene
 
 ✅ Unidades flash USB
 ✅ Adaptadores de tarjetas SD USB
+✅ Raspberry Pi Pico y otras placas RP2040/RP2350, en modo BOOTSEL
 ❌ Discos duros USB / Discos SSD
 ❌ Bases y concentradores USB
 ❌ Ranura para tarjeta SD interna
@@ -16,6 +17,7 @@ EtchDroid es una aplicación de código abierto que te ayuda a escribir imágene
 
 ✅ Imágenes modernas del sistema operativo GNU/Linux, incluidos Arch Linux, Ubuntu, Debian, Fedora, pop!_OS, Linux Mint, FreeBSD, BlissOS y muchos más
 ✅ Imágenes de la tarjeta SD Raspberry PI (¡pero primero debes descomprimirlas!)
+✅ Firmware UF2 para placas RP2040/RP2350, como MicroPython.
 ❌ Certificados ISO oficiales de Microsoft Windows
 ⚠️ Imágenes de Windows creadas por la comunidad, diseñadas para EtchDroid (¡cuidado: pueden contener virus!)
 ❌Imágenes de disco Apple DMG
