@@ -151,14 +151,14 @@
     <string name="feedback_screenshot_description" comment="Feedback form: under the screenshot switch">De la pantalla estaba en</string>
     <string name="feedback_logs" comment="Feedback form: attachment switch title; the app's technical log">Apl bitácoras</string>
     <string name="feedback_logs_description" comment="Feedback form: under the app logs switch. %1$s is a size, like &quot;214 KB&quot;">Últimos 30 minutos · %1$s</string>
-    <string name="feedback_whats_sent" comment="Feedback form: button that shows everything that will be sent">¿Qué envió?</string>
+    <string name="feedback_whats_sent" comment="Feedback form: button that shows everything that will be sent">¿Qué se enviará?</string>
     <string name="send" comment="Feedback form: button that sends the feedback">Enviar</string>
     <string name="feedback_sent" comment="Toast shown after the feedback is sent">¡Gracias! Sus comentarios fueron enviados.</string>
     <string name="feedback_whats_sent_title" comment="Title of the screen listing everything that's sent with the feedback">Lo que envié</string>
     <string name="feedback_whats_sent_intro" comment="Introduction of the screen listing everything that's sent with the feedback">Tu mensaje y correo-e se envían a los desarrolladores de EtchDroid junto con la información que aparece a continuación. Sentry, el servicio que los recibe, también añade detalles técnicos estándar sobre tu dispositivo.</string>
     <string name="feedback_device" comment="Section heading in the &quot;What's sent&quot; screen: the phone model and Android version">Dispositivo</string>
     <string name="feedback_app" comment="Section heading in the &quot;What's sent&quot; screen: the app version">Apl</string>
-    <string name="feedback_this_write" comment="Section heading in the &quot;What's sent&quot; screen: the image file and USB drive being written">Esto escribe</string>
+    <string name="feedback_this_write" comment="Section heading in the &quot;What's sent&quot; screen: the image file and USB drive being written">Esta escritura</string>
     <string name="feedback_recent_steps" comment="Section heading in the &quot;What's sent&quot; screen: a list of the latest things the app did">Pasos recientes</string>
     <string name="feedback_view_all" comment="Button in the &quot;What's sent&quot; screen that shows all log lines">Ver todo</string>
     <plurals name="feedback_log_lines" comment="In the &quot;What's sent&quot; screen, under the log preview">
@@ -171,8 +171,8 @@
     <string name="feedback_something_wrong" comment="Small button in the &quot;reconnect the USB drive&quot; dialog">¿Algo incorrecto? Envíe comentarios</string>
     <string name="firmware_for_this_board" comment="Title of the card on the confirmation screen when a microcontroller firmware file (UF2) is about to be written to a board in bootloader mode">Firmware para esta placa</string>
     <string name="firmware_for_this_board_description" comment="Message of the card on the confirmation screen when a microcontroller firmware file (UF2) is about to be written to a board in bootloader mode">La placa reinicia con el firmware nuevo tan pronto como sea escrito. Esto tomara unos pocos segundos.</string>
-    <string name="not_a_bootloader" comment="Title of the warning card on the confirmation screen when a microcontroller firmware file (UF2) is about to be written to a drive that isn't a microcontroller board in bootloader mode">Esta unidad no es una plana en modo cargador de arranque</string>
-    <string name="flash_firmware" comment="Confirmation button when a microcontroller firmware file (UF2) is about to be written to a board in bootloader mode">Flash firmware</string>
+    <string name="not_a_bootloader" comment="Title of the warning card on the confirmation screen when a microcontroller firmware file (UF2) is about to be written to a drive that isn't a microcontroller board in bootloader mode">Esta unidad no es una placa en modo cargador de arranque</string>
+    <string name="flash_firmware" comment="Confirmation button when a microcontroller firmware file (UF2) is about to be written to a board in bootloader mode">Flashear firmware</string>
     <string name="write_anyway" comment="Confirmation button when a microcontroller firmware file (UF2) is about to be written to a drive that isn't a board in bootloader mode">Escribir de todos modos</string>
     <string name="flashing_firmware" comment="Title of the progress page while a microcontroller firmware file (UF2) is being written">Flashear firmware</string>
     <string name="waiting_for_the_board_to_restart" comment="Progress page, after a microcontroller firmware file (UF2) has been written, while the app waits for the board to restart">Esperando a que la placa se reinicie…</string>

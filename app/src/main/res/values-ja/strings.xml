@@ -149,14 +149,14 @@
     <string name="feedback_screenshot_description" comment="Feedback form: under the screenshot switch">閲覧していた画面のうち</string>
     <string name="feedback_logs" comment="Feedback form: attachment switch title; the app's technical log">アプリのログ</string>
     <string name="feedback_logs_description" comment="Feedback form: under the app logs switch. %1$s is a size, like &quot;214 KB&quot;">過去 30 分間 · %1$s</string>
-    <string name="feedback_whats_sent" comment="Feedback form: button that shows everything that will be sent">何が送信されましたか？</string>
+    <string name="feedback_whats_sent" comment="Feedback form: button that shows everything that will be sent">何が送信されますか？</string>
     <string name="send" comment="Feedback form: button that sends the feedback">送信</string>
     <string name="feedback_sent" comment="Toast shown after the feedback is sent">ご協力に感謝します！フィードバックが送信されました。</string>
     <string name="feedback_whats_sent_title" comment="Title of the screen listing everything that's sent with the feedback">送信内容</string>
     <string name="feedback_whats_sent_intro" comment="Introduction of the screen listing everything that's sent with the feedback">ご送付頂いたメッセージ・電子メールは以下の内容とともにEtchDroidの開発チームに送信されます。これらを受信するサービス、Sentryが、利用デバイスに関する標準的な技術情報も付加します。</string>
     <string name="feedback_device" comment="Section heading in the &quot;What's sent&quot; screen: the phone model and Android version">デバイス</string>
     <string name="feedback_app" comment="Section heading in the &quot;What's sent&quot; screen: the app version">アプリ</string>
-    <string name="feedback_this_write" comment="Section heading in the &quot;What's sent&quot; screen: the image file and USB drive being written">この文章</string>
+    <string name="feedback_this_write" comment="Section heading in the &quot;What's sent&quot; screen: the image file and USB drive being written">今回の書き込み</string>
     <string name="feedback_recent_steps" comment="Section heading in the &quot;What's sent&quot; screen: a list of the latest things the app did">最近の取り組み</string>
     <string name="feedback_view_all" comment="Button in the &quot;What's sent&quot; screen that shows all log lines">全てを表示</string>
     <plurals name="feedback_log_lines" comment="In the &quot;What's sent&quot; screen, under the log preview">
