@@ -1,5 +1,5 @@
 [versions]
-activity-compose = "1.13.0"
+activity-compose = "1.13.1"
 android-gradle-plugin = "9.5.3"
 android-junit5 = "2.0.1"
 coil = "2.7.0"
