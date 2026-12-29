@@ -9,4 +9,28 @@
     <string name="write_finished">Ha finalitzat el procés</string>
     <string name="cancel">Cancel·la</string>
     <string name="unknown_filename">Nom de fitxer desconegut</string>
+    <string name="action_required" comment="Notification title when a recoverable error occurs">Cal intervenir</string>
+    <string name="notification_write_progress_title" comment=" Notification title used for long-running job status">Escrivint la imatge…</string>
+    <string name="notification_verify_progress_title" comment=" Notification title used for long-running job status">Verificant la imatge…</string>
+    <string name="notification_write_no_notifications_text" comment=" Notification content for long-running job status, used when the user has not granted the notification permission. The first parameter will be replaced with the source file name, the second one with the USB stick name">Si us plau, activi les notificacions • Escrivint %1$s a %2$s</string>
+    <string name="notification_write_tap_for_progress_text" comment=" Notification content for long-running job status, used when the user has granted the notification permission but no progress info is available. The first parameter will be replaced with the source file name, the second one with the USB stick name">Toqui aquí per veure el progrés • Escrivint %1$s a %2$s</string>
+    <string name="notification_write_progress_content" comment=" Notification content: &quot;{file name} to {device name}&quot;, used when the user has granted the notification permission; The notification title will be: &quot;Writing image…&quot; and this string will show up right below it.">%1$s a %2$s</string>
+    <string name="notification_verify_progress_content" comment=" Notification content: &quot;{device name} against {file name}&quot;, used when the user has granted the notification permission; The notification title will be: &quot;Verifying image…&quot; and this string will show up right below it.">%1$s amb %2$s</string>
+    <string name="no_file_picker" comment="Toast shown when the device has no app to pick a file">No s\'ha trobat cap selector de fitxers en aquest dispositiu. Si us plau, instal·leu un gestor de fitxers i torneu a provar.</string>
+    <string name="permission_denied_for_usb_device" comment="Displayed in a toast when the usb permission is denied">S\'ha denegat el permís per al dispositiu USB %1$s</string>
+    <string name="usb_permission_request_failed" comment="Displayed in a toast when Android refuses to show the USB permission prompt">Android s\'ha negat a sol·licitar permís d\'accés USB. Si EtchDroid s\'està executant en un perfil de treball, espai secundari o com una aplicació dual, proveu d\'executar EtchDroid des del perfil principal.</string>
+    <string name="usb_device_was_unplugged" comment="Displayed in a toast when the USB device is unplugged">El dispositiu USB s\'ha desconnectat</string>
+    <string name="write_an_image" comment="Displayed in the home page main call-to-action button">Escriu una imatge</string>
+    <string name="whats_supported" comment="Displayed in the homepage; opens a page that lists all the supported devices and formats">Què és compatible?</string>
+    <string name="style" comment="Title of the menu that allows selecting the app color scheme">Estil</string>
+    <string name="device_setting" comment="Style menu option that selects the device default light/dark theme">Configuració del dispositiu</string>
+    <string name="light" comment="Style menu option that selects the light theme">Clar</string>
+    <string name="dark" comment="Style menu option that selects the dark theme">Fosc</string>
+    <string name="dynamic_colors" comment="Style menu option that selects the Material You dynamic color scheme">Colors dinàmics</string>
+    <string name="about" comment="Menu option that opens the about page">Quant a</string>
+    <string name="is_this_a_windows_iso" comment="Dialog title; the dialog alerts the user that Windows images are not supported">És un arxiu ISO de Windows?</string>
+    <string name="a_regular_windows_iso_won_t_work" comment="Dialog message; the dialog alerts the user that Windows images are not supported">Una ISO de Windows convencional no funcionarà amb EtchDroid, tret que s\'hagi preparat explícitament per utilitzar-la amb EtchDroid, Etcher o dd.</string>
+    <string name="continue_anyway" comment="Dialog button text: if the user clicks it, the app ignores the warning and continues">Continuar igualment</string>
+    <string name="select_a_usb_drive" comment="Title of the dialog listing the available USB drives">Seleccioneu una unitat USB</string>
+    <string name="connect_a_usb_drive" comment="Title of the dialog listing the available USB drives, when no USB drive is connected">Connecteu una unitat USB</string>
 </resources>
